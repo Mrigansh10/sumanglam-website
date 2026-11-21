@@ -1,0 +1,50 @@
+{
+ "brand": "hettich",
+ "siteCategory": "sliding-systems",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich TopLine L sliding system",
+   "sku": "TopLine L sliding system",
+   "shortDescription": "Top-running wardrobe sliding system with Silent System soft closing.",
+   "technicalSpecs": {
+    "Load and size": "50 kg per door; up to 2600 × 1500 mm"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-409990-9242227-SET-TL-SISY-SOH-200-L-2D-KAT-LA11504-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8ODM4ODF8aW1hZ2UvanBlZ3xhR1k1TDJnMU5pOHhNRGs0TVRrMk1EQTFOamcyTWk4eE1qQXdWM2d4TWpBd1NGODBNRGs1T1RCZk9USTBNakl5TjE5VFJWUmZWRXhmVTBsVFdWOVRUMGhmTWpBd1gweGZNa1JmUzBGVVgweEJNVEUxTURSZmMyaHZjQzV3Ym1jfDgzZjJlN2M0ZjYxNzUyNDU5ZmJhYTdlYzVmNGE3YWM4ZGNhODI1NTg5NzU3ODQ0NDIyODVhZWNiNmZhYTc4ODc"
+  },
+  {
+   "name": "Hettich TopLine L Loft sliding system",
+   "sku": "TopLine L Loft sliding system",
+   "shortDescription": "Loft version of TopLine L for wooden or 55 mm aluminium frame doors.",
+   "technicalSpecs": {
+    "Load and size": "50 kg per door; up to 2600 × 2000 mm",
+    "Article numbers": "9242227, 9242228, 9254630, 9277440, 9361092"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-409990-9242227-SET-TL-SISY-SOH-200-L-2D-KAT-LA11504-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8ODM4ODF8aW1hZ2UvanBlZ3xhR1k1TDJnMU5pOHhNRGs0TVRrMk1EQTFOamcyTWk4eE1qQXdWM2d4TWpBd1NGODBNRGs1T1RCZk9USTBNakl5TjE5VFJWUmZWRXhmVTBsVFdWOVRUMGhmTWpBd1gweGZNa1JmUzBGVVgweEJNVEUxTURSZmMyaHZjQzV3Ym1jfDgzZjJlN2M0ZjYxNzUyNDU5ZmJhYTdlYzVmNGE3YWM4ZGNhODI1NTg5NzU3ODQ0NDIyODVhZWNiNmZhYTc4ODc"
+  },
+  {
+   "name": "Hettich SlideLine M sliding system",
+   "sku": "SlideLine M sliding system",
+   "shortDescription": "Bottom-running sliding system for overlay and inset cabinet doors.",
+   "technicalSpecs": {
+    "Load and size": "30 kg per door; up to 2000 × 1800 mm",
+    "Article numbers": "9156338"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-400202-1508-SLM-Set-gedaempft-9156338-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8MTAwMDIzfGltYWdlL2pwZWd8YURFMkwyaGhOaTh4TURrNE1EYzJOalE0TWpRMk1pOHhNakF3VjNneE1qQXdTRjgwTURBeU1ESmZNVFV3T0Y5VFRFMWZVMlYwWDJkbFpHRmxiWEJtZEY4NU1UVTJNek00WDFSQlgzTm9iM0F1Y0c1bnxhNmRhMTY4MTFjZTQ2ZDNhOGRlMGM1OTJlMmJkYWYyOTIzN2UyNWU2NGM5ODFkZTZmNmJmYzViNjM1OWUxZDVl"
+  },
+  {
+   "name": "Hettich SlideLine 16 PLUS sliding system",
+   "sku": "SlideLine 16 PLUS sliding system",
+   "shortDescription": "Bottom-running sliding system for two or three wardrobe doors.",
+   "technicalSpecs": {
+    "Load and size": "2 or 3 doors; optional dampers",
+    "Article numbers": "9384299, 9384301, 9384306, 9384342, 9384343, 9384394, 9384395, 9403785, 9403786, 9404109, 9404110, 9404111 and 14 more"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-G4-Comp-SlideLine66-01-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NjMwNjN8aW1hZ2UvanBlZ3xhRFJpTDJnMU5DOHhNRGs0TVRFM09UVTFOVGczTUM4eE1qQXdWM2d4TWpBd1NGOUhORjlEYjIxd1gxTnNhV1JsVEdsdVpUWTJYekF4WDFSQlgzTm9iM0F1Y0c1bnwxOGRmMjVhNzZlMjQ5ZmNmNmNmNmY2OTRhYWUzYTVjMjlhYThmMTIwNmZjNTAzYjZkODc5YWZiYTQyMWJjOGYz"
+  }
+ ]
+}

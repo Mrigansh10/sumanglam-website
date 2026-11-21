@@ -1,0 +1,50 @@
+{
+ "brand": "hettich",
+ "siteCategory": "architectural-hardware",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich Glass patch fittings",
+   "sku": "Glass patch fittings",
+   "shortDescription": "SS 304 patch fittings and patch locks for 8–12 mm glass doors.",
+   "technicalSpecs": {
+    "Material": "SS 304, satin finish",
+    "Options": "Top, bottom, corner and centre patch locks",
+    "Article numbers": "9228265, 9251404, 9228266, 9251403, 9228268, 9251409, 9228267, 9228275, 9228269, 9251405, 9251532, 9228270 and 4 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228265.jpg"
+  },
+  {
+   "name": "Hettich Door stopper",
+   "sku": "Door stopper",
+   "shortDescription": "Floor and wall mounted door stoppers in SS 304.",
+   "technicalSpecs": {
+    "Variants": "Satin steel, Antique brass, Black",
+    "Article numbers": "9436715, 9436716, 9436717, 9436718, 9436719, 9436720, 9228709, 9436727, 9251416, 9436728, 9436730, 9436731 and 4 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228709.jpg"
+  },
+  {
+   "name": "Hettich Door viewer and chain",
+   "sku": "Door viewer and chain",
+   "shortDescription": "Door viewers and door chains.",
+   "technicalSpecs": {
+    "Article numbers": "9228405, 9251414, 9228410, 9436736, 9250845"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228405.jpg"
+  },
+  {
+   "name": "Hettich Flush bolt",
+   "sku": "Flush bolt",
+   "shortDescription": "Automatic flush bolt for double doors.",
+   "technicalSpecs": {
+    "Article numbers": "9250481, 9228400"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228400.jpg"
+  }
+ ]
+}

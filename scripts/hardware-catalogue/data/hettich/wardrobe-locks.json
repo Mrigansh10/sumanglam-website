@@ -1,0 +1,29 @@
+{
+ "brand": "hettich",
+ "siteCategory": "wardrobe-locks",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich Espagnolette cabinet lock",
+   "sku": "Espagnolette cabinet lock",
+   "shortDescription": "Full-height locking for tall wardrobe doors up to 8 ft.",
+   "technicalSpecs": {
+    "Access": "Mechanical key",
+    "Article numbers": "9136128, 9078861, 9154261, 9078861"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-EF-P2000-D15-ros-shop.jpg?context=bWFzdGVyfDRhbGxwb3J0YWx8NzI0MzB8aW1hZ2UvanBlZ3xhRFZsTDJoak55OHhNRGszT0RVNE16RTFNRFl5TWk4eE1qQXdWM2d4TWpBd1NGOUZSbDlRTWpBd01GOUVNVFZmY205elgzTm9iM0F1YW5Cbnw1NTEyZTgxNDVjMDRhMTRjNDAyZTVhYTVlNzk1NjI2ZWM0Yjc0ZDI3Yzk5NTc0NGMxMjlkYzRlZDg4NGViZTk0"
+  },
+  {
+   "name": "Hettich Sliding door cabinet lock",
+   "sku": "Sliding door cabinet lock",
+   "shortDescription": "Cylinder lock set for two or three door sliding wardrobes.",
+   "technicalSpecs": {
+    "Access": "Mechanical key",
+    "Article numbers": "9133927, 9078861, 9133926, 9078861"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-G7-913392600-01-Rosette-0046800-01-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8MTA5MTM1fGltYWdlL2pwZWd8YUdGa0wyZzFOUzh4TURrM09EUTBOalV3T0RBMk1pOHhNakF3VjNneE1qQXdTRjlITjE4NU1UTXpPVEkyTURCZk1ERmZVbTl6WlhSMFpWOHdNRFEyT0RBd1h6QXhYMVJCWDNOb2IzQXVjRzVufDAzZjA4MTE1OTg3MGRkM2VjZGFiM2ZiOGE1YzZjMGU2MGYyNzYyMWEzNjMzOGEzN2E2MDNhZTA2ZDlhZTg2Njc"
+  }
+ ]
+}

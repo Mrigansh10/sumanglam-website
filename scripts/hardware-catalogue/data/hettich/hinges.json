@@ -1,0 +1,130 @@
+{
+ "brand": "hettich",
+ "siteCategory": "hinges",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich Sensys hinge",
+   "sku": "Sensys hinge",
+   "shortDescription": "Concealed cabinet hinge with integrated Silent System soft close, in 95°, 110° and 165° versions.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Silent System soft close, Opening angles 95°, 110°, 165° (zero protrusion), Versions for aluminium frames and 90° corners",
+    "Door thickness": "15–32 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9242922, 9242923, 9242924, 9242902, 9242905, 9242906, 9243040, 9243057, 9243043, 9352773, 9352774, 9352775 and 3 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9242922.jpg"
+  },
+  {
+   "name": "Hettich Sensys Obsidian Black hinge",
+   "sku": "Sensys Obsidian Black hinge",
+   "shortDescription": "Sensys soft-close hinge in obsidian black, for dark and handleless kitchens.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Silent System soft close, Obsidian black finish",
+    "Door thickness": "15–32 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9323480, 9323561, 9323562, 9323563, 9323564, 9323565, 9091767, 9091744, 9091748"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-300201-8657-vorl-52-SW-shop.jpg?context=bWFzdGVyfDRhbGxwb3J0YWx8MTI4MjUzfGltYWdlL2pwZWd8YURNMkwyaGlPQzh4TURrNE1UZ3pNVGsyTmpjMU1DOHhNakF3VjNneE1qQXdTRjh6TURBeU1ERmZPRFkxTjE5MmIzSnNYelV5WDFOWFgzTm9iM0F1YW5CbnxlMzUwMWFlMjFjZDUzOGU3MzQxNWMxYjg1MmQzNzhmOWQzNmVlNjEzZDRiOGRiMDMyM2RlMTVmM2Q5MzFhOTQw"
+  },
+  {
+   "name": "Hettich Veosys hinge",
+   "sku": "Veosys hinge",
+   "shortDescription": "Slim concealed hinge with soft close for 14–22 mm doors.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Soft close, Opening angle 105°",
+    "Door thickness": "14–22 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9427877, 9427878, 9427879"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/3/9315433-1.jpg"
+  },
+  {
+   "name": "Hettich Onsys hinge",
+   "sku": "Onsys hinge",
+   "shortDescription": "Clip-on concealed hinge, silent or standard, with linear, 4-hole or eccentric mounting plates.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Silent and non-silent versions, Opening angle 105°",
+    "Door thickness": "14–25 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9281432, 9297208, 9336570, 9406181, 9406182, 9406183, 9427488, 9427489"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9281432.jpg"
+  },
+  {
+   "name": "Hettich Onsys Magma Black hinge",
+   "sku": "Onsys Magma Black hinge",
+   "shortDescription": "Onsys soft-close hinge in magma black.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Soft close, Magma black finish",
+    "Door thickness": "14–25 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9427491, 9427492, 9427493, 9354033, 9354034, 9354035"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/3/9354033.jpg"
+  },
+  {
+   "name": "Hettich Intermat hinge",
+   "sku": "Intermat hinge",
+   "shortDescription": "Concealed hinge for thick doors, wide angles, blind corners and aluminium frames.",
+   "technicalSpecs": {
+    "Type": "Cabinet hinge",
+    "Key Features": "Opening angles 95° to 165°, For doors up to 43 mm, Blind corner and aluminium frame versions",
+    "Door thickness": "14–43 mm",
+    "Sold as": "Pair",
+    "Article numbers": "9242874, 9242876, 9242877, 9242878, 9242883, 9242885, 9242890, 9243042, 9242895, 9242896"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9242874.jpg"
+  },
+  {
+   "name": "Hettich Ball bearing door hinge",
+   "sku": "Ball bearing door hinge",
+   "shortDescription": "SS 304 ball bearing door hinge, fire rated for 105 minutes, rated to 120 kg.",
+   "technicalSpecs": {
+    "Type": "Door hinge",
+    "Key Features": "Fire rated 105 minutes, 200,000 cycles, 5 years functional warranty",
+    "Sizes": "4\"×3\"×3, 5\"×3\"×3; square or round edge",
+    "Variants": "Stainless steel, Black, Antique brass",
+    "Material": "SS 304",
+    "Article numbers": "9268384, 9251646, 9251670, 9251654, 9251648, 9251656, 9251650, 9251658, 9251678, 9251691, 9251685, 9251697"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9268384.jpg"
+  },
+  {
+   "name": "Hettich Concealed door hinge",
+   "sku": "Concealed door hinge",
+   "shortDescription": "Fully concealed 2D and 3D adjustable door hinges for flush interior doors.",
+   "technicalSpecs": {
+    "Type": "Door hinge",
+    "Door weight": "40, 80, 120 kg per pair",
+    "Variants": "Silver, Matt black",
+    "Article numbers": "9228248, 9250982, 9250983, 9250985, 9228474, 9228475, 9228476, 9251126, 9251127, 9251128"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228248.jpg"
+  },
+  {
+   "name": "Hettich Flush door hinge",
+   "sku": "Flush door hinge",
+   "shortDescription": "Flush and spring door hinges.",
+   "technicalSpecs": {
+    "Type": "Door hinge",
+    "Article numbers": "9251702, 9251703, 9251704, 9251705, 9251706, 9251707, 9436499, 9436500, 9436501, 9436502, 9436503, 9436504 and 1 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228242.jpg"
+  }
+ ]
+}

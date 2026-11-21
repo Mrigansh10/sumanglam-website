@@ -1,0 +1,43 @@
+{
+ "brand": "hettich",
+ "siteCategory": "locks-and-security",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich Euro profile cylinder",
+   "sku": "Euro profile cylinder",
+   "shortDescription": "Double, thumb-turn, bathroom and half euro cylinders.",
+   "technicalSpecs": {
+    "Type": "Euro profile cylinder",
+    "Options": "Double (HSCL), thumb turn (HTCL), bathroom (HBCL), half (HHCL, HHTL)",
+    "Variants": "Satin steel, Antique brass, Black",
+    "Article numbers": "9250239, 9250324, 9228176, 9228181, 9250249, 9228185, 9228184, 9228729, 9251532, 9251535, 9251538, 9251534 and 46 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9250324.jpg"
+  },
+  {
+   "name": "Hettich ProLock Infinity main door lock",
+   "sku": "ProLock Infinity main door lock",
+   "shortDescription": "Main door handle set with a 5-point lock body and high-security cylinder.",
+   "technicalSpecs": {
+    "Type": "Mortise lock",
+    "Key Features": "5-point locking, Anti-drill cylinder, 5 main keys and 2 construction keys",
+    "Article numbers": "9250891, 9250892, 9250860, 9250902, 9228517, 9228518, 9228630, 9228634"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/2/9228505.s_1.jpg"
+  },
+  {
+   "name": "Hettich Sliding door lock",
+   "sku": "Sliding door lock",
+   "shortDescription": "PZ and WC locks with handles for sliding doors.",
+   "technicalSpecs": {
+    "Type": "Mortise lock",
+    "Article numbers": "9228481, 9228482, 9228713, 9228483"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228481.jpg"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "brand": "hettich",
+ "siteCategory": "door-controls",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich Surface door closer",
+   "sku": "Surface door closer",
+   "shortDescription": "Surface-mounted door closers with slide rail or arm.",
+   "technicalSpecs": {
+    "Type": "Surface mounted",
+    "Article numbers": "9437258, 9437259, 9228766, 9227817, 9251642, 9251643, 9437254, 9437256, 9437255, 9250843, 9251399, 9227824 and 1 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9250843.jpg"
+  },
+  {
+   "name": "Hettich Concealed door closer",
+   "sku": "Concealed door closer",
+   "shortDescription": "Concealed door closers, fire rated and tested to 500,000 cycles.",
+   "technicalSpecs": {
+    "Type": "Concealed",
+    "Key Features": "Fire rated, 500,000 cycles",
+    "Article numbers": "9251382, 9250843, 9227824"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9250843.jpg"
+  },
+  {
+   "name": "Hettich Floor spring",
+   "sku": "Floor spring",
+   "shortDescription": "Floor springs for heavy and glass doors.",
+   "technicalSpecs": {
+    "Type": "Floor spring",
+    "Article numbers": "9227859, 9227847, 9227856, 9227853, 9227861"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9227847.jpg"
+  },
+  {
+   "name": "Hettich Panic bar",
+   "sku": "Panic bar",
+   "shortDescription": "Touch bar and push bar panic exits with one or two point locking.",
+   "technicalSpecs": {
+    "Type": "Panic bar",
+    "Article numbers": "9228616, 9228617, 9228622, 9228624"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9228616.jpg"
+  }
+ ]
+}

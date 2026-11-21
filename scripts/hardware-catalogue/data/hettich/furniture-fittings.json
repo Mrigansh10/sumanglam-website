@@ -1,0 +1,85 @@
+{
+ "brand": "hettich",
+ "siteCategory": "furniture-fittings",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich LiftEase flap fittings",
+   "sku": "LiftEase flap fittings",
+   "shortDescription": "Lift-up and bi-fold fittings for wall cabinet doors.",
+   "technicalSpecs": {
+    "Type": "Lift system",
+    "Options": "Upward opening (300–500 mm high doors), bi-fold (500–1040 mm high doors)",
+    "Article numbers": "9347377, 9347378, 9347381, 9347383, 9360546, 9327543, 9381888, 9381889, 9327544, 9327545, 9327546, 9327547"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9347377-1.jpg"
+  },
+  {
+   "name": "Hettich Quadro runner",
+   "sku": "Quadro runner",
+   "shortDescription": "Concealed runner for wooden drawers, full or partial extension, soft close or push to open.",
+   "technicalSpecs": {
+    "Type": "Drawer slide",
+    "Load": "25 or 30 kg",
+    "Options": "Quadro V6 full extension, Quadro 25 partial extension; Silent System or push to open",
+    "Article numbers": "9243222, 9243223, 9243224, 9243225, 9243226, 9243227, 9243228, 9243229, 9243230, 9243231, 9243232, 9243233 and 22 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/drawerchannel17june24/9243222.jpg"
+  },
+  {
+   "name": "Hettich KA ball bearing runner",
+   "sku": "KA ball bearing runner",
+   "shortDescription": "Ball-bearing drawer runner, also with push to open, in zinc or black.",
+   "technicalSpecs": {
+    "Type": "Drawer slide",
+    "Load": "35 kg",
+    "Variants": "Zinc, Black",
+    "Article numbers": "9364037, 9364039, 9364041, 9364042, 9364043, 9364044, 9364045, 9364046, 9364047, 9364048, 9079526, 9428607 and 5 more"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-ta-0041393-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NzczMDB8aW1hZ2UvanBlZ3xhREJrTDJneVl5OHhNRGs0TWpVNE1qZzNPREl6T0M4eE1qQXdWM2d4TWpBd1NGOTBZVjh3TURReE16a3pYM05vYjNBdWNHNW58OGI0MGM2ZWNkMmI0NjAwNDMyNWJkNzQ1ODU3Y2IxMDNlNjJlMWEwYzUwZjdkYWZmODBhMDdmOGRiYjY5NDA4MQ"
+  },
+  {
+   "name": "Hettich ArciTech drawer system",
+   "sku": "ArciTech drawer system",
+   "shortDescription": "Drawer system with 94 mm sides and 186 mm pot-and-pan versions with railing.",
+   "technicalSpecs": {
+    "Type": "Drawer system",
+    "Heights": "94, 186 mm",
+    "Variants": "Silver, White, Anthracite",
+    "Load": "40 or 70 kg",
+    "Key Features": "Full extension, Silent System",
+    "Article numbers": "9243114, 9243115, 9243116, 9243154, 9243155, 9243156, 9243117, 9243118, 9243119, 9243120, 9243157, 9243158 and 393 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/drawersystems13june24/9243114.jpg"
+  },
+  {
+   "name": "Hettich InnoTech drawer system",
+   "sku": "InnoTech drawer system",
+   "shortDescription": "Classic double-wall drawer system on Quadro runners.",
+   "technicalSpecs": {
+    "Type": "Drawer system",
+    "Variants": "Silver",
+    "Load": "25, 30 or 50 kg",
+    "Key Features": "Full extension, Silent System",
+    "Article numbers": "9243083, 9243084, 9243085, 9243086, 9243087, 9243088, 9243089, 9243090, 9321557, 9243091, 9243092, 9243093 and 127 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/drawersystems13june24/9243083.jpg"
+  },
+  {
+   "name": "Hettich OrgaTray cutlery inserts",
+   "sku": "OrgaTray cutlery inserts",
+   "shortDescription": "Cutlery and utensil inserts for Hettich drawer systems.",
+   "technicalSpecs": {
+    "Options": "OrgaTray 270, 440, 470, 570, 590, 630, 740; OrgaStore",
+    "Article numbers": "9278315, 9278316, 9278317, 9278332, 9278318, 9278319, 9278320, 9278292, 9278294, 9278301, 9278312, 9283426 and 48 more"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-550535-1609-OrgaTray630-slb-frei-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NTI4NTJ8aW1hZ2UvanBlZ3xhRFpqTDJoa09TOHhNRGs0TURVNU1qY3hNemMxT0M4eE1qQXdWM2d4TWpBd1NGODFOVEExTXpWZk1UWXdPVjlQY21kaFZISmhlVFl6TUY5emJHSmZabkpsYVY5emFHOXdMbkJ1Wnd8NzZmYWFkMjI3YzQxYmY1NTBmNDYwZDU0NTUwMTAxNDFiNTBlMDk1NjZlNGYyODM5OGUwZTVhMDE1ZGU5ODZkYQ"
+  }
+ ]
+}

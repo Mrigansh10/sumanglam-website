@@ -10,6 +10,7 @@ export const CATEGORY_COPY: Record<string, string> = {
   hinges: "Ball-bearing door hinges and soft-close cabinet hinges.",
   "furniture-fittings": "Drawer slides, drawer systems, lift-ups and bed fittings that make furniture move smoothly.",
   "sliding-systems": "Soft-close sliding systems for wardrobe doors.",
+  "wardrobe-accessories": "Pull-out shoe and trouser racks, garment lifts and storage that make a wardrobe work harder.",
   "kitchen-accessories": "Corner units, pantry pull-outs, bottle pull-outs and drawer inserts for the kitchen.",
   "architectural-hardware": "Glass door fittings, tower bolts, door stoppers and the small fittings that finish a door.",
 };

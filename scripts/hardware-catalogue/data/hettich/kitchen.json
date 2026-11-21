@@ -1,0 +1,67 @@
+{
+ "brand": "hettich",
+ "siteCategory": "kitchen-accessories",
+ "source": "Hettich Retail Price List (effective August 2026)",
+ "products": [
+  {
+   "name": "Hettich CargoTech wire baskets",
+   "sku": "CargoTech wire baskets",
+   "shortDescription": "Stainless steel wire baskets with thali, plate and saucer inlets.",
+   "technicalSpecs": {
+    "Article numbers": "9156381, 9156383, 9156384, 9156342, 9156343, 9156344, 9156345, 9156346, 9156347, 9156408, 9156409, 9156410 and 4 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/kitchen12july2024/9156381.jpg"
+  },
+  {
+   "name": "Hettich Spice pull-out",
+   "sku": "Spice pull-out",
+   "shortDescription": "Three-tier spice pull-out.",
+   "technicalSpecs": {
+    "Article numbers": "9210439, 9210441, 9210442, 1180142"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/2/9210439_bkr60vtrivjkn5qk.jpg"
+  },
+  {
+   "name": "Hettich Cargo larder unit",
+   "sku": "Cargo larder unit",
+   "shortDescription": "Tall pull-out larder with 5 or 6 tiers of baskets.",
+   "technicalSpecs": {
+    "Article numbers": "9236391, 9236381, 9236382, 9236383, 9236386, 9236387, 9236388, 9292200, 9292187, 9292188, 9292189, 9292184 and 10 more"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/2/9236381.s_22mvixmzqxg4gcb8.jpg"
+  },
+  {
+   "name": "Hettich Dish drainer",
+   "sku": "Dish drainer",
+   "shortDescription": "Dish drainer set for wall cabinets.",
+   "technicalSpecs": {
+    "Article numbers": "9206160, 9206161, 9267212, 9190453, 9267309, 9412301, 9412302"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/2/9206160_kdqvlkyx34ptxnin.jpg"
+  },
+  {
+   "name": "Hettich Wicker baskets",
+   "sku": "Wicker baskets",
+   "shortDescription": "Wicker baskets on beech runners.",
+   "technicalSpecs": {
+    "Article numbers": "9321100, 9321103, 9321106, 9342855, 9342856, 9342857, 9321101, 9321104, 9321107, 9321102, 9321105, 9321108"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/3/9321100_q2id7b6ew0a9mmxv.jpg"
+  },
+  {
+   "name": "Hettich Waste bin",
+   "sku": "Waste bin",
+   "shortDescription": "Built-in pull-out waste bins.",
+   "technicalSpecs": {
+    "Article numbers": "9343581, 9079929"
+   },
+   "priceRange": null,
+   "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/9/3/9343581_kgxtqg3cvs2kpe1u.jpg"
+  }
+ ]
+}
