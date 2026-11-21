@@ -4,6 +4,17 @@
  "source": "Hettich Retail Price List (effective August 2026)",
  "products": [
   {
+   "name": "Hettich TopLine XL K2 sliding system",
+   "sku": "TopLine XL K2 sliding system",
+   "shortDescription": "Top-running wardrobe sliding system for doors up to 100 kg, with soft closing and soft opening.",
+   "technicalSpecs": {
+    "Load and size": "60, 80 or 100 kg per door; up to 3000 × 2000 mm",
+    "Article numbers": "9346060, 9361098, 9361099"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-400501-TLXL-Set-2tuerig-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8MTM3NzE0fGltYWdlL2pwZWd8YURrMkwyZ3hPQzh4TURrNE1UTTVNRFkwTnpNeU5pOHhNakF3VjNneE1qQXdTRjgwTURBMU1ERmZWRXhZVEY5VFpYUmZNblIxWlhKcFoxOXphRzl3TG5CdVp3fDRhNjk2MmJlM2JmN2U1M2RmMmMxZDUzZWEyYzJmYTM4ZDA1MjIzYjQwMzUyMjExZDY1ZDA0ODNkYmYyYmU5Y2U"
+  },
+  {
    "name": "Hettich TopLine L sliding system",
    "sku": "TopLine L sliding system",
    "shortDescription": "Top-running wardrobe sliding system with Silent System soft closing.",
@@ -23,6 +34,16 @@
    },
    "priceRange": null,
    "image": "https://shop.hettich.com/medias/1200Wx1200H-409990-9242227-SET-TL-SISY-SOH-200-L-2D-KAT-LA11504-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8ODM4ODF8aW1hZ2UvanBlZ3xhR1k1TDJnMU5pOHhNRGs0TVRrMk1EQTFOamcyTWk4eE1qQXdWM2d4TWpBd1NGODBNRGs1T1RCZk9USTBNakl5TjE5VFJWUmZWRXhmVTBsVFdWOVRUMGhmTWpBd1gweGZNa1JmUzBGVVgweEJNVEUxTURSZmMyaHZjQzV3Ym1jfDgzZjJlN2M0ZjYxNzUyNDU5ZmJhYTdlYzVmNGE3YWM4ZGNhODI1NTg5NzU3ODQ0NDIyODVhZWNiNmZhYTc4ODc"
+  },
+  {
+   "name": "Hettich TopLine 110 sliding system",
+   "sku": "TopLine 110 sliding system",
+   "shortDescription": "Top-running sliding system for lighter wardrobe and cabinet doors.",
+   "technicalSpecs": {
+    "Load and size": "20 kg per door; up to 2000 × 1500 mm"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-40101-1511-TL110-45317-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NzQ4Mzd8aW1hZ2UvanBlZ3xhRFl5TDJnMU1DOHhNRGs0TVRJMU56QTRORGsxT0M4eE1qQXdWM2d4TWpBd1NGODBNREV3TVY4eE5URXhYMVJNTVRFd1h6UTFNekUzWDFSQlgzTm9iM0F1Y0c1bnxmNDUxMTg1YzBjYjMyZGE4YTAyYWE2MTY2NTYxMjVlYmNkYzNkZDIwZGRjMDhlMmUwNjBhMmNiZDU3MDc2NjMx"
   },
   {
    "name": "Hettich SlideLine M sliding system",
@@ -45,6 +66,52 @@
    },
    "priceRange": null,
    "image": "https://shop.hettich.com/medias/1200Wx1200H-G4-Comp-SlideLine66-01-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NjMwNjN8aW1hZ2UvanBlZ3xhRFJpTDJnMU5DOHhNRGs0TVRFM09UVTFOVGczTUM4eE1qQXdWM2d4TWpBd1NGOUhORjlEYjIxd1gxTnNhV1JsVEdsdVpUWTJYekF4WDFSQlgzTm9iM0F1Y0c1bnwxOGRmMjVhNzZlMjQ5ZmNmNmNmNmY2OTRhYWUzYTVjMjlhYThmMTIwNmZjNTAzYjZkODc5YWZiYTQyMWJjOGYz"
+  },
+  {
+   "name": "Hettich Grant 400 Neo sliding system",
+   "sku": "Grant 400 Neo sliding system",
+   "shortDescription": "Floor-to-ceiling sliding system with soft closing and soft opening.",
+   "technicalSpecs": {
+    "Load and size": "Up to 3500 × 1200 mm; silver, black or dark champagne",
+    "Article numbers": "9426349, 9375595, 9375596, 9375597, 9293855, 9293856, 9305699, 9341201, 9341203"
+   },
+   "priceRange": null,
+   "image": "hettich/grant-400-neo.jpg",
+   "imageMode": "scene"
+  },
+  {
+   "name": "Hettich Vertico vertical sliding system",
+   "sku": "Vertico vertical sliding system",
+   "shortDescription": "Vertically sliding doors for wall cabinets, one or two doors.",
+   "technicalSpecs": {
+    "Load and size": "15 kg per door; up to 600–700 mm high",
+    "Article numbers": "9418911, 9418688"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-G4-Comp-VerticoSynchro-TA-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NjM5NjN8aW1hZ2UvanBlZ3xhR00xTDJobU5TOHhNRGs0TVRZMU1qWTJNREkxTkM4eE1qQXdWM2d4TWpBd1NGOUhORjlEYjIxd1gxWmxjblJwWTI5VGVXNWphSEp2WDFSQlgzTm9iM0F1Y0c1bnw1NDAxNDRhZThjOTk4NmVlNzdhMjUxODhhZjljZDkzZjRhNjZiMzJlNDFlYzYxYWExY2IwZWJiN2JmNTU4NjA4"
+  },
+  {
+   "name": "Hettich WingLine L folding door system",
+   "sku": "WingLine L folding door system",
+   "shortDescription": "Folding door fitting for wardrobes and cabinets, push or pull to move.",
+   "technicalSpecs": {
+    "Load and size": "5–25 kg per wing; up to 2600 mm high",
+    "Article numbers": "9339481, 9339486, 9339392, 9339486, 9339520, 9266220, 9298326, 9307515, 9339357, 9339480, 9339348, 9339480 and 32 more"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-410110-WingLine-9339518-shop.jpg?context=bWFzdGVyfDRhbGxwb3J0YWx8OTk3MTd8aW1hZ2UvanBlZ3xhR001TDJoaU9DOHhNRGs0TWpVeE5EVTRPVGN5Tmk4eE1qQXdWM2d4TWpBd1NGODBNVEF4TVRCZlYybHVaMHhwYm1WZk9UTXpPVFV4T0Y5emFHOXdMbXB3Wnd8OGU3NWI0ODkzNzI4MTZjMTFmZWU4OWU0ZjZkMzc1NzhiYjc5NDg2YzI0Mzg4NmIxYjM2MmM2OTg3MjljMzk3Yg"
+  },
+  {
+   "name": "Hettich Grant folding door system",
+   "sku": "Grant folding door system",
+   "shortDescription": "Heavy-duty folding door runners for large openings.",
+   "technicalSpecs": {
+    "Load and size": "80–147 kg per door; 3000 or 3600 mm runner",
+    "Article numbers": "9296872, 9308695, 9308696, 9308697, 9296873, 9308695, 9308696, 9308697, 9308610, 9296875, 9296872, 9308642 and 4 more"
+   },
+   "priceRange": null,
+   "image": "hettich/grant-folding.jpg",
+   "imageMode": "scene"
   }
  ]
 }

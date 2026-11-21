@@ -14,6 +14,58 @@
    "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/kitchen12july2024/9156381.jpg"
   },
   {
+   "name": "Hettich CargoPlus baskets",
+   "sku": "CargoPlus baskets",
+   "shortDescription": "Stainless steel baskets with clamps and side holders.",
+   "technicalSpecs": {
+    "Article numbers": "9216602, 9216603, 9216604, 9216605, 9216606, 9216607, 9216608, 9216611, 9216614, 9216617, 9216609, 9216612 and 5 more"
+   },
+   "priceRange": null,
+   "image": "hettich/cargoplus.jpg"
+  },
+  {
+   "name": "Hettich Moving Corner",
+   "sku": "Moving Corner",
+   "shortDescription": "Pull-out shelves that bring a blind corner cabinet into reach.",
+   "technicalSpecs": {
+    "Article numbers": "9221242, 9292190"
+   },
+   "priceRange": null,
+   "image": "hettich/moving-corner.png"
+  },
+  {
+   "name": "Hettich CargoMan blind corner unit",
+   "sku": "CargoMan blind corner unit",
+   "shortDescription": "Blind corner pull-out for 900–1000 mm cabinets, also with soft close.",
+   "technicalSpecs": {
+    "Article numbers": "9161971, 9161972, 9292162, 9292163, 9292164, 9292165, 9218025, 9292166, 9218021, 9292170, 9292171, 9292172 and 1 more"
+   },
+   "priceRange": null,
+   "image": "hettich/cargoman.jpg",
+   "imageMode": "scene"
+  },
+  {
+   "name": "Hettich Carousel corner unit",
+   "sku": "Carousel corner unit",
+   "shortDescription": "Rotating carousel for L-shaped corner cabinets.",
+   "technicalSpecs": {
+    "Article numbers": "9219462, 9219465, 9292174, 9292175, 9381058, 9381088, 9381057, 9381087"
+   },
+   "priceRange": null,
+   "image": "hettich/carousel.png"
+  },
+  {
+   "name": "Hettich Cargo IQ bottle pull-out",
+   "sku": "Cargo IQ bottle pull-out",
+   "shortDescription": "Two-tier bottle pull-out for narrow base cabinets.",
+   "technicalSpecs": {
+    "Article numbers": "9200681, 9200682, 9161045, 9161046, 9161047, 9160975, 1180142, 9191703, 9191708, 9247908, 9191711, 1180142"
+   },
+   "priceRange": null,
+   "image": "hettich/cargo-iq.jpg",
+   "imageMode": "scene"
+  },
+  {
    "name": "Hettich Spice pull-out",
    "sku": "Spice pull-out",
    "shortDescription": "Three-tier spice pull-out.",

@@ -16,7 +16,7 @@
 //     re-bakes the photo for those existing products (after changing `image`)
 //
 // Data file shape: { brand, siteCategory, imageBase?, products: [{ name, sku,
-//   shortDescription, technicalSpecs, priceRange, image }] } where `image` is a
+//   shortDescription, technicalSpecs, priceRange, image, imageMode? }] } where `image` is a
 //   full URL, a path under crops/, a file name under `imageBase`, or (Yale) an
 //   ASSA ABLOY asset id (gw-assets.assaabloy.com/is/image/assaabloy/<id>).
 
@@ -67,6 +67,18 @@ function imageSource(image, imageBase) {
   if (imageBase) return encodeURI(imageBase + image);
   return `https://gw-assets.assaabloy.com/is/image/assaabloy/${image}?wid=2000&fmt=png-alpha`;
 }
+
+// Products photographed only in place (no studio shot) keep their photo as is,
+// under scenes/, which the site shows full-bleed instead of as a cut-out.
+async function uploadScene(slug, source) {
+  const up = await cloudinary.uploader.upload(source, {
+    public_id: `sumanglam/hardware/${BRAND}/scenes/${slug}`,
+    overwrite: true,
+  });
+  return up.public_id;
+}
+
+const bake = (p, slug, source) => (p.imageMode === "scene" ? uploadScene(slug, source) : bakeCutout(slug, source));
 
 async function bakeCutout(slug, source) {
   const official = await cloudinary.uploader.upload(source, {
@@ -121,7 +133,7 @@ for (const p of data.products) {
     if (existing.length && refresh?.has(p.sku)) {
       const slugRow = await (await sb(`products?select=slug&id=eq.${existing[0].id}`)).json();
       // New asset name, so CDN and image-optimiser caches can't serve the old photo.
-      const primary = await bakeCutout(`${slugRow[0].slug}-r${Date.now().toString(36)}`, imageSource(p.image, data.imageBase));
+      const primary = await bake(p, `${slugRow[0].slug}-r${Date.now().toString(36)}`, imageSource(p.image, data.imageBase));
       await sb(`products?id=eq.${existing[0].id}`, {
         method: "PATCH",
         body: JSON.stringify({ primary_image: primary, gallery_images: [primary], updated_at: new Date().toISOString() }),
@@ -148,7 +160,7 @@ for (const p of data.products) {
       ok++;
       continue;
     }
-    const primary = source ? await bakeCutout(slug, source) : null;
+    const primary = source ? await bake(p, slug, source) : null;
 
     const now = new Date().toISOString();
     const row = {

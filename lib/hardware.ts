@@ -15,6 +15,15 @@ export const CATEGORY_COPY: Record<string, string> = {
   "architectural-hardware": "Glass door fittings, tower bolts, door stoppers and the small fittings that finish a door.",
 };
 
+/**
+ * Products with no clean studio shot (some sliding and corner systems are only
+ * photographed installed) are stored under ".../scenes/" and shown full-bleed
+ * instead of as a centred cut-out.
+ */
+export function isInstalledPhoto(src?: string | null) {
+  return Boolean(src && src.includes("/scenes/"));
+}
+
 /** "Digital Locks" → "Digital locks", to match the site's sentence-case headings. */
 export function sentenceCase(name: string) {
   return name.charAt(0) + name.slice(1).toLowerCase();

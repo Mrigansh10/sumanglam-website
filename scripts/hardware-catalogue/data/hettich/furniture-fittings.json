@@ -16,6 +16,19 @@
    "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/picture03july2024/9347377-1.jpg"
   },
   {
+   "name": "Hettich Actro 5D runner",
+   "sku": "Actro 5D runner",
+   "shortDescription": "Concealed full-extension runner with Silent System and 5D adjustment.",
+   "technicalSpecs": {
+    "Type": "Drawer slide",
+    "Load": "40 or 70 kg",
+    "Key Features": "Full extension, Silent System, 5-way adjustment",
+    "Article numbers": "9414662, 9414663, 9414664, 9414666, 9414667, 9414668, 9414669, 9414670, 9414681"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-500112-ACTRO-5D-BM-EB23-Silent-2-shop.jpg?context=bWFzdGVyfDRhbGxwb3J0YWx8MTAyMDc3fGltYWdlL2pwZWd8YUdRMUwyZzBNaTh4TURrNE1UVTVNRGsxT0RFeE1DOHhNakF3VjNneE1qQXdTRjgxTURBeE1USmZRVU5VVWs5Zk5VUmZRazFmUlVJeU0xOVRhV3hsYm5SZk1sOXphRzl3TG1wd1p3fDM1YWUzNDJiNzcwZGVhZjJjMTdhZmVhN2FhMjZjYjk0MjcwNGVhM2NjMmE2ODU2ZDYyOTdjYjZlOTQwYmJkNzg"
+  },
+  {
    "name": "Hettich Quadro runner",
    "sku": "Quadro runner",
    "shortDescription": "Concealed runner for wooden drawers, full or partial extension, soft close or push to open.",
@@ -42,6 +55,21 @@
    "image": "https://shop.hettich.com/medias/1200Wx1200H-ta-0041393-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NzczMDB8aW1hZ2UvanBlZ3xhREJrTDJneVl5OHhNRGs0TWpVNE1qZzNPREl6T0M4eE1qQXdWM2d4TWpBd1NGOTBZVjh3TURReE16a3pYM05vYjNBdWNHNW58OGI0MGM2ZWNkMmI0NjAwNDMyNWJkNzQ1ODU3Y2IxMDNlNjJlMWEwYzUwZjdkYWZmODBhMDdmOGRiYjY5NDA4MQ"
   },
   {
+   "name": "Hettich AvanTech YOU drawer system",
+   "sku": "AvanTech YOU drawer system",
+   "shortDescription": "Slim-sided linear drawer system with Actro YOU or Quadro YOU runners, in four heights.",
+   "technicalSpecs": {
+    "Type": "Drawer system",
+    "Heights": "101, 187, 251 mm and inlay versions",
+    "Variants": "Silver, White, Anthracite",
+    "Load": "30, 40 or 70 kg",
+    "Key Features": "Full extension, Silent System",
+    "Article numbers": "9308736, 9308044, 9307350, 9298403, 9307389, 9308280, 9308737, 9308045, 9307361, 9298409, 9307390, 9308291 and 113 more"
+   },
+   "priceRange": null,
+   "image": "https://shop.hettich.com/medias/1200Wx1200H-550501-AVT-YOU-Zarge-H139-ath-Set-shop.png?context=bWFzdGVyfDRhbGxwb3J0YWx8NjM1Njl8aW1hZ2UvanBlZ3xhR1l6TDJnNU9DOHhNRGs0TXpBek5UTXpPRGM0TWk4eE1qQXdWM2d4TWpBd1NGODFOVEExTURGZlFWWlVYMWxQVlY5YVlYSm5aVjlJTVRNNVgyRjBhRjlUWlhSZmMyaHZjQzV3Ym1jfDEzNWM2ZmQwYWZiZDk5NWIzODliYWNhMzI2MGIxNjk2ZjVlZTAzYzA4ZGM4OWQyNjYyMTgxZjM3YjBhYTczOTQ"
+  },
+  {
    "name": "Hettich ArciTech drawer system",
    "sku": "ArciTech drawer system",
    "shortDescription": "Drawer system with 94 mm sides and 186 mm pot-and-pan versions with railing.",
@@ -55,6 +83,21 @@
    },
    "priceRange": null,
    "image": "https://d14d0jpa0bxuep.cloudfront.net/media/catalog/product/cache/ca9b4b3555ef9028a867c464ae2c1eb8/drawersystems13june24/9243114.jpg"
+  },
+  {
+   "name": "Hettich InnoTech Atira drawer system",
+   "sku": "InnoTech Atira drawer system",
+   "shortDescription": "Drawer system on Quadro runners in silver or anthracite.",
+   "technicalSpecs": {
+    "Type": "Drawer system",
+    "Variants": "Silver, Anthracite",
+    "Load": "30 or 50 kg",
+    "Key Features": "Full extension, Silent System",
+    "Article numbers": "9249736, 9249738, 9243194, 9243195, 9249735, 9249737, 9243196, 9243197, 9349937, 9349938, 9349939, 9349940 and 200 more"
+   },
+   "priceRange": null,
+   "image": "hettich/innotech-atira.jpg",
+   "imageMode": "scene"
   },
   {
    "name": "Hettich InnoTech drawer system",

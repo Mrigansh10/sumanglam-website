@@ -13,7 +13,7 @@ import { getHardwareCategory } from "@/server/hardware";
 import { safeQuery } from "@/server/safe";
 import { resolveImage } from "@/lib/images";
 import { facetValues, productFacts, CATEGORY_FACETS } from "@/lib/product-specs";
-import { displayName, sentenceCase } from "@/lib/hardware";
+import { displayName, isInstalledPhoto, sentenceCase } from "@/lib/hardware";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -96,14 +96,14 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
         <div className="mt-7 grid gap-9 lg:grid-cols-[1.15fr_1fr] lg:gap-[72px]">
           {/* One image per product, the same cut-out treatment as the grid */}
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-card/55 animate-fade-up lg:sticky lg:top-6 lg:self-start">
-            <div className="absolute inset-x-[14%] inset-y-[9%]">
+            <div className={isInstalledPhoto(product.primaryImage) ? "absolute inset-0" : "absolute inset-x-[14%] inset-y-[9%]"}>
               <Image
                 src={resolveImage(product.primaryImage, { width: 1400 })}
                 alt={product.name}
                 fill
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-contain"
+                className={isInstalledPhoto(product.primaryImage) ? "object-cover" : "object-contain"}
               />
             </div>
           </div>

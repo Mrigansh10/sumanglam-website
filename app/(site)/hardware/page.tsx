@@ -10,7 +10,7 @@ import { getFeaturedHardware, getHardwareCategories } from "@/server/hardware";
 import { safeQuery } from "@/server/safe";
 import { resolveImage } from "@/lib/images";
 import { facetValues, productFacts } from "@/lib/product-specs";
-import { CATEGORY_COPY, displayName, sentenceCase } from "@/lib/hardware";
+import { CATEGORY_COPY, displayName, isInstalledPhoto, sentenceCase } from "@/lib/hardware";
 
 export const dynamic = "force-dynamic";
 
@@ -119,14 +119,14 @@ export default async function HardwarePage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2.5 px-[18px] pb-[18px] lg:gap-3 lg:px-6 lg:pb-6">
                   {category.previews.map((image) => (
-                    <div key={image} className="relative aspect-[4/5] rounded-xl bg-page">
-                      <div className="absolute inset-[10%]">
+                    <div key={image} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-page">
+                      <div className={isInstalledPhoto(image) ? "absolute inset-0" : "absolute inset-[10%]"}>
                         <FadeInImage
                           src={resolveImage(image, { width: 600 })}
                           alt=""
                           fill
                           sizes="(min-width: 768px) 14vw, 28vw"
-                          className="object-contain transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
+                          className={`${isInstalledPhoto(image) ? "object-cover" : "object-contain"} transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105`}
                         />
                       </div>
                     </div>
