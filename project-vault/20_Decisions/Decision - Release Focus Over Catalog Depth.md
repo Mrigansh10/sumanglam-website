@@ -21,7 +21,7 @@ right now. Decided after a stakeholder discussion at the end of Session 7.
 
 | Before | After |
 |---|---|
-| Import more vendor catalogues | **Paused.** `scripts/yale-catalogue/` is kept as a reusable pipeline for if/when scale-up is chosen |
+| Import more vendor catalogues | **Resumed 2026-11-18** (see [[Decision - Hardware Catalogue Ask For Price]]). Pipeline now `scripts/hardware-catalogue/` |
 | Build a general catalogue-import CLI or admin UI | **Not started.** Options were weighed and parked |
 | Deepen product data | All 38 products moved to `draft` — [[Decision - Product Catalog Unpublished]] |
 

@@ -1,7 +1,7 @@
 ---
 layer: history
 status: index
-updated: 2026-09-04
+updated: 2026-11-30
 ---
 
 # Session Log
@@ -126,6 +126,13 @@ browse the internet and screenshot sites; the session built the structure that r
 
 **Unchanged:** the direction is still **NOT locked**, Round 2 is still a text-only round, nothing
 is built. Next step is the user's first real batch of screenshots, then "ingest".
+
+## Session 27 — 2026-11-19 → 11-30
+
+* **Dorset (185), Godrej (154) and Hettich (72) are live**, so with Yale the site has 574 hardware products. The rule is one product per design, with sizes and finishes as text and no spares.
+* The pipeline moved to `scripts/hardware-catalogue/` and handles several brands.
+* **Installed-photo cards** (`/scenes/` images render full-bleed) cover essential Hettich systems that have no studio shot. See [[Decision - Hardware Catalogue Ask For Price]].
+* **Next:** user's call. Still pending: missing Hettich photos, the Tally stock link, more brands.
 
 ## Session 26c — 2026-11-18
 

@@ -105,7 +105,7 @@ Every public page reads through these. **Never query Supabase directly from a pa
 |---|---|
 | `scripts/security/rls-lockdown.sql` | The RLS lockdown DDL (run by the user; auto-mode cannot run prod DDL). Includes `_prisma_migrations` |
 | `scripts/security/fix-reviews-rls.sql` | Obsolete — superseded by the full lockdown; kept for history |
-| `scripts/yale-catalogue/import-category.mjs` | Reusable vendor-catalogue importer. **Paused** — see [[Decision - Release Focus Over Catalog Depth]] |
+| `scripts/hardware-catalogue/import-category.mjs` | Multi-brand hardware importer (`<brand>/<key>`; data in `data/<brand>/`, crops in `crops/<brand>/`). Bakes cut-outs, or `imageMode: "scene"` for installed photos. See [[Decision - Hardware Catalogue Ask For Price]] |
 | `scripts/scrape-google-reviews.ts` | `npm run scrape:reviews` |
 
 ## Config Files

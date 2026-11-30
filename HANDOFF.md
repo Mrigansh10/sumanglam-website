@@ -1,6 +1,6 @@
 # HANDOFF — Sumanglam Digital Showroom
 
-**Last updated:** 2026-11-18
+**Last updated:** 2026-11-30
 **Repo:** https://github.com/Mrigansh10/sumanglam-website
 **Dev server:** `npm run dev` → http://localhost:3000
 
@@ -238,7 +238,7 @@ not on code.** The motion system, photo pipeline, and page structure are done.
    HomeGoodsStore nodes in `app/(site)/layout.tsx`.
 
 **Paused (do not resume without a new decision):**
-- Importing more Yale/vendor product categories (`scripts/yale-catalogue/`).
+- ~~Importing more vendor categories~~ — **resumed** (Sessions 26b–27). Pipeline is now `scripts/hardware-catalogue/`.
 - The entire product catalog is **unpublished** (all 38 products `status=draft`, entry
   points removed from public pages). Reversible: republish products + restore links.
 
@@ -999,6 +999,23 @@ Mrida, Brands → About, Architects, products.
 - The user approved the copy as shown ("good enough"). It was never answered whether Pooja units belong in the interiors list or whether the two classic kitchens should stay.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
+
+### Session 27 — 2026-11-19 → 11-30 (Dorset, Godrej and Hettich LIVE: 574 hardware products)
+- **Three more brands are published** next to Yale (163): **Dorset 185** and **Godrej 154** (`6ad80c0`), then **Hettich 72** (`effadd6`, `6c4cb30`, published 2026-11-30). That makes 574 hardware products. Built from the price lists the user put in the repo root.
+- **Scope rule (user):** one product per design. Sizes, lengths, loads and finishes go in as text (`Variants` and spec rows). Spares, fixings, aluminium profiles, lights and connectors are left out.
+- **Pipeline moved:** `scripts/yale-catalogue/` became **`scripts/hardware-catalogue/`** (git mv). Data is in `data/<brand>/*.json` (each file names its `brand` and `siteCategory`) and PDF crops are in `crops/<brand>/`. Run `node scripts/hardware-catalogue/import-category.mjs <brand>/<key>`. It looks up the brand by slug, inserts drafts, and skips existing slugs. `--images SKU,SKU` re-bakes under a new asset name.
+- **Photo sources:**
+  - **Dorset:** dorsetindia.com `/Uploads/ProductsImage/`. dorset.in is a parked domain.
+  - **Godrej:** godrejenterprises.com product pages.
+  - **Hettich:** the hettichindiaonline.com sitemap (filenames start with the article number) and shop.hettich.com `data-zoom-image` (1200px). Search the global shop in de_EN.
+  - Cloudinary background removal fails above about 4000px, so downscale crops to 2000px first.
+- **New: installed-photo cards.** Some essential Hettich systems have no studio shot anywhere: Grant 400 Neo, Grant folding, InnoTech Atira, CargoMan and Cargo IQ. For these, `imageMode: "scene"` uploads the room photo as-is to `sumanglam/hardware/<brand>/scenes/<slug>`. Anything under `/scenes/` renders full-bleed with `object-cover` (`isInstalledPhoto()` in `lib/hardware.ts`), on the product card, the product page and the category tiles. Every other product keeps the inset cut-out.
+- **New category** `wardrobe-accessories`. The new cross-brand filters are hinges (door/cabinet), furniture fittings (slides, drawer systems, lift systems, bed fittings), door controls (floor springs, panic bars) and handle finishes. `facetValues` now also searches the `Type`/`Access` spec rows. Brand pages show drafts under `PREVIEW_DRAFTS`.
+- **Missing, waiting on photos (rep or showroom):**
+  - **Hettich:** Salso, Iseo, Orta, Olona, AvoriTech, Airosys, Cargo Black, Tower bolt, Slide On 3447, the ProLock mortise body and HH handles, the InspiroLock range and the smart digital lock.
+  - **Dorset:** Minimu, Knot, I Tu larder and I Box bottle pull-out. These were dropped because only room scenes exist.
+- **Next:** the user will decide. Still pending: the Tally stock link (see 26c) and more brands from the price lists.
+- **Still uncommitted, on purpose:** `AGENTS.md` and `scripts/security/rls-lockdown.sql`.
 
 ### Session 26c — 2026-11-18 (full Yale range LIVE)
 - **163 Yale products are published** across 10 hardware categories: digital locks (28), handles (42), locks & cylinders (38, category renamed "Locks & Cylinders", slug still `locks-and-security`), smart home (15, new), safes (14), wardrobe & cabinet locks (10, new `wardrobe-locks`), door controls (9), hinges (3), architectural hardware (3), furniture fittings (1). The user stocks every category in the price list.
