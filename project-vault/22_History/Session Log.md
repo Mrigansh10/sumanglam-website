@@ -1,7 +1,7 @@
 ---
 layer: history
 status: index
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Session Log
@@ -126,6 +126,11 @@ browse the internet and screenshot sites; the session built the structure that r
 
 **Unchanged:** the direction is still **NOT locked**, Round 2 is still a text-only round, nothing
 is built. Next step is the user's first real batch of screenshots, then "ingest".
+
+## Session 28 — 2026-12-01
+
+* **The Inspiration page is redone in V2** (`d4461cb`). "Wall + viewer" was chosen from three prototypes: a covers-only staggered grid, and a full-screen set viewer portalled to `body`. Collections were removed from the page.
+* **Next:** redo the rest of the pages, one at a time, prototyped first.
 
 ## Session 27 — 2026-11-19 → 11-30
 

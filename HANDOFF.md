@@ -1,6 +1,6 @@
 # HANDOFF — Sumanglam Digital Showroom
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 **Repo:** https://github.com/Mrigansh10/sumanglam-website
 **Dev server:** `npm run dev` → http://localhost:3000
 
@@ -999,6 +999,18 @@ Mrida, Brands → About, Architects, products.
 - The user approved the copy as shown ("good enough"). It was never answered whether Pooja units belong in the interiors list or whether the two classic kitchens should stay.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
+
+### Session 28 — 2026-12-01 (Inspiration page V2 LIVE, `d4461cb`)
+- **Phase 2 continues with every remaining page to be redone.** The user started with Inspiration ("easiest"). Hardware gets more work later.
+- **Chose "Wall + viewer"** from three coded prototypes (Lookbook, Wall + viewer, Rails). The page has:
+  - The big "Inspiration" word header.
+  - Filter pills by space; the URL stays `?space=kitchen|wardrobe` because the menu, Kitchens, Mrida and the homepage rail link to it.
+  - Covers only, in the Kitchens staggered 12-column grid (9-tile pattern that repeats), with a photo-count tag.
+  - The order is pinned in `WALL_ORDER`.
+- **The viewer** (`components/inspiration/inspiration-wall.tsx`) is a full-screen dark dialog with arrows, thumbnails, ← → and Esc. It is **portalled to `document.body`** because the page-transition template transforms its children (the fixed-overlay trap). Still no detail pages.
+- **"Browse by collection" was removed** from the page. Collections were mostly empty labels.
+- **Pre-warm trap:** new `enhance:"render"` widths (2400 viewer, 200 thumbs) were pre-warmed. In zsh, loop over a URL list with an array or `${=var}`, because unquoted `$var` does not word-split.
+- **Next:** the remaining pages, prototyped first: Wardrobes, About, Contact, Book, Brands index.
 
 ### Session 27 — 2026-11-19 → 11-30 (Dorset, Godrej and Hettich LIVE: 574 hardware products)
 - **Three more brands are published** next to Yale (163): **Dorset 185** and **Godrej 154** (`6ad80c0`), then **Hettich 72** (`effadd6`, `6c4cb30`, published 2026-11-30). That makes 574 hardware products. Built from the price lists the user put in the repo root.
