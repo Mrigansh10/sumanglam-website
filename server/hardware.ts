@@ -116,3 +116,15 @@ export async function getFeaturedHardware(limit = 4) {
     .limit(limit);
   return rows<HardwareProduct>(data);
 }
+
+/** Visible hardware products for a hand-picked list of slugs, returned in that order. */
+export async function getHardwareBySlugs(slugs: string[]) {
+  if (!slugs.length) return [];
+  const { data } = await supabase
+    .from("products")
+    .select(PRODUCT_SELECT)
+    .in("slug", slugs)
+    .in("status", VISIBLE_STATUSES);
+  const found = rows<HardwareProduct>(data);
+  return slugs.flatMap((slug) => found.filter((product) => product.slug === slug));
+}
