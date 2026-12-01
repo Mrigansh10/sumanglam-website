@@ -127,6 +127,11 @@ browse the internet and screenshot sites; the session built the structure that r
 **Unchanged:** the direction is still **NOT locked**, Round 2 is still a text-only round, nothing
 is built. Next step is the user's first real batch of screenshots, then "ingest".
 
+## Session 28b — 2026-12-01
+
+* **The Wardrobes page is redone in V2** (`36da462`), option B "Inside out": fittings zones with a pinned render, a doors band, the walk-in viewer and the four steps.
+* **The K5 storage wall is not a wardrobe** (user). Open items: swap the homepage wardrobe photo off it, drop the stitched `bronze-glass-walk-in-3` from its set, and get a real wardrobe photo.
+
 ## Session 28 — 2026-12-01
 
 * **The Inspiration page is redone in V2** (`d4461cb`). "Wall + viewer" was chosen from three prototypes: a covers-only staggered grid, and a full-screen set viewer portalled to `body`. Collections were removed from the page.

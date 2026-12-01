@@ -1000,6 +1000,21 @@ Mrida, Brands → About, Architects, products.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
 
+### Session 28b — 2026-12-01 (Wardrobes page V2 LIVE, `36da462`)
+- **Chose option B, "Inside out", with Ending 1** from three coded prototypes (Sections, Inside out, Pick your doors). The page, top to bottom:
+  - A split header: the "Wardrobes" word plus the Book button, and a tall `ivory-jali-walk-in-1`.
+  - **"Built from the inside out."** A pinned `bronze-glass-walk-in-2` while four zones scroll past (Hanging, Shoes, Folded & small things, Extras), each with two Hettich fittings as `HardwareProductCard`s.
+  - A charcoal **"Then the doors."** band: Hinged, Sliding and Folding rows, each linking to its hardware category.
+  - **"Walk-ins we've designed."** (`InspirationWall` reused; covers are picked so neither the header nor the pinned image repeats).
+  - **"How a wardrobe gets made."** (4 steps) plus Book.
+- Products are hand-picked by slug through the new `getHardwareBySlugs()` in `server/hardware.ts`, so a product that is unpublished simply drops out.
+- **User fact:** the showroom K5 storage wall is a **living-area concept, NOT a wardrobe**. Never use it as wardrobe imagery.
+- **Open — to do later (user said "note it, we'll work on it later"):**
+  1. **The homepage `WardrobesFeature`** (`components/home/wardrobes-feature.tsx`) still uses the K5 storage wall (`sumanglam/home/showroom-k5-storage-wall`) as its wardrobe photo. Swap it for a wardrobe render or a real wardrobe photo.
+  2. **`bronze-glass-walk-in-3`** is a stitched composite with visible seams. It is skipped on Wardrobes (`SKIP_IMAGES`) but still in the inspiration's `gallery_images`, so it shows in the Inspiration viewer. Remove it from that set.
+  3. **Wardrobes needs at least one real wardrobe photo** (showroom or project). Every image on the page is a render.
+- **Next:** About, Contact, Book, and the Brands index, prototyped first. Hardware gets more work after this "lightwork".
+
 ### Session 28 — 2026-12-01 (Inspiration page V2 LIVE, `d4461cb`)
 - **Phase 2 continues with every remaining page to be redone.** The user started with Inspiration ("easiest"). Hardware gets more work later.
 - **Chose "Wall + viewer"** from three coded prototypes (Lookbook, Wall + viewer, Rails). The page has:
