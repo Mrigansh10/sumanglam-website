@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
-import { Heading } from "@/components/layout/heading";
-import { PageHero } from "@/components/shared/page-hero";
-import { VisualCard } from "@/components/shared/visual-card";
-import { Stagger } from "@/components/motion/stagger";
-import { EmptyState } from "@/components/shared/empty-state";
 import { PageViewTracker } from "@/components/shared/page-view-tracker";
-import { Button } from "@/components/ui/button";
+import { InspirationWall, type WallSet } from "@/components/inspiration/inspiration-wall";
 import { listInspirations } from "@/server/inspirations";
-import { getCollections } from "@/server/collections";
-import { getSpaces } from "@/server/spaces";
 import { safeQuery } from "@/server/safe";
-import { resolveImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -22,196 +11,116 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kitchen & Wardrobe Design Inspiration",
   description:
-    "Browse kitchen, wardrobe, hardware, and appliance inspirations — complete spaces designed to spark your own.",
+    "Kitchens and walk-in wardrobes designed by Sumanglam in Jaipur. Open any space to see it from every angle.",
 };
 
-type SearchParams = Promise<{ space?: string; collection?: string; page?: string }>;
+// Order the wall was approved in; anything newer follows in database order.
+const WALL_ORDER = [
+  "taupe-charcoal-evening-kitchen",
+  "ivory-open-plan-kitchen",
+  "bronze-glass-walk-in",
+  "pearl-gold-classic-kitchen",
+  "greige-floating-shelf-kitchen",
+  "grey-walnut-island-kitchen",
+  "ivory-jali-walk-in",
+  "sage-green-classic-kitchen",
+  "dove-grey-walnut-kitchen",
+];
 
-export default async function InspirationPage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
-  const params = await searchParams;
-  const page = Number(params.page) || 1;
+function rank(slug: string) {
+  const index = WALL_ORDER.indexOf(slug);
+  return index === -1 ? WALL_ORDER.length : index;
+}
 
-  const [{ items, pagination }, collections, spaces] = await Promise.all([
-    safeQuery(
-      () =>
-        listInspirations({
-          page,
-          limit: 12,
-          space: params.space,
-          collection: params.collection,
-        }),
-      { items: [], pagination: { page: 1, limit: 12, total: 0, totalPages: 1 } },
-    ),
-    safeQuery(getCollections, []),
-    safeQuery(getSpaces, []),
-  ]);
+type SearchParams = Promise<{ space?: string }>;
 
-  const activeCollection = collections.find((c) => c.slug === params.collection);
+export default async function InspirationPage({ searchParams }: { searchParams: SearchParams }) {
+  const { space } = await searchParams;
+  const { items } = await safeQuery(() => listInspirations({ limit: 48 }), {
+    items: [],
+    pagination: { page: 1, limit: 48, total: 0, totalPages: 1 },
+  });
 
-  const filterHref = (space?: string) => {
-    const query = new URLSearchParams();
-    if (space) query.set("space", space);
-    const qs = query.toString();
-    return qs ? `/inspiration?${qs}` : "/inspiration";
-  };
+  const all = items.filter((item) => item.primaryImage).sort((a, b) => rank(a.slug) - rank(b.slug));
+
+  // Filters only for spaces that actually have inspirations.
+  const spaces = [
+    ...new Map(
+      all.filter((item) => item.space).map((item) => [item.space!.slug, item.space!]),
+    ).values(),
+  ];
+  const active = spaces.some((s) => s.slug === space) ? space : undefined;
+
+  const sets: WallSet[] = all
+    .filter((item) => !active || item.space?.slug === active)
+    .map((item) => {
+      const gallery = item.galleryImages?.length ? item.galleryImages : [];
+      return {
+        id: item.id,
+        title: item.title,
+        space: item.space?.title ?? "",
+        // Cover first, then the other angles, never the same image twice.
+        images: [...new Set([item.primaryImage!, ...gallery])],
+      };
+    });
+
+  const pills = [
+    { label: "All", href: "/inspiration", count: all.length, on: !active },
+    ...spaces.map((s) => ({
+      label: `${s.title}s`,
+      href: `/inspiration?space=${s.slug}`,
+      count: all.filter((item) => item.space?.slug === s.slug).length,
+      on: active === s.slug,
+    })),
+  ];
 
   return (
-    <>
+    <div className="font-tight">
       <PageViewTracker event="inspiration_viewed" sourceType="listing" />
-      <PageHero
-        eyebrow="Inspiration"
-        title={activeCollection ? activeCollection.title : "Spaces worth imagining"}
-        description={
-          activeCollection?.shortDescription ??
-          "Begin with complete spaces — kitchens, wardrobes, and the details that finish them. Products and brands follow naturally."
-        }
-      />
 
-      <Section spacing="compact">
-        <Container size="wide">
-          {/* Space filter — simple, documented basic filtering only */}
-          <nav aria-label="Filter by space" className="flex flex-wrap gap-2">
-            <Link
-              href={filterHref()}
-              className={cn(
-                "border px-4 py-2 text-sm transition-colors",
-                !params.space
-                  ? "border-ink bg-ink text-background"
-                  : "border-line text-ink-soft hover:border-ink hover:text-ink",
-              )}
-            >
-              All Spaces
-            </Link>
-            {spaces.map((space) => (
+      <section className="mx-auto max-w-[1480px] px-[22px] pb-[140px] pt-[120px] lg:px-10 lg:pt-[136px]">
+        <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1fr_auto] lg:gap-16">
+          <h1 className="animate-fade-up text-[clamp(60px,12vw,200px)] font-semibold leading-[0.84] tracking-[-0.035em]">
+            Inspiration
+          </h1>
+          <p className="max-w-[380px] animate-fade-up text-[17px] leading-normal text-fg/60 [animation-delay:120ms] lg:pb-3.5">
+            Kitchens and wardrobes we&apos;ve designed. Open one to see it from every angle.
+          </p>
+        </div>
+
+        {spaces.length > 1 ? (
+          <nav aria-label="Filter by space" className="mb-11 flex flex-wrap gap-2">
+            {pills.map((pill) => (
               <Link
-                key={space.id}
-                href={filterHref(space.slug)}
+                key={pill.href}
+                href={pill.href}
+                scroll={false}
+                aria-current={pill.on ? "page" : undefined}
                 className={cn(
-                  "border px-4 py-2 text-sm transition-colors",
-                  params.space === space.slug
-                    ? "border-ink bg-ink text-background"
-                    : "border-line text-ink-soft hover:border-ink hover:text-ink",
+                  "rounded-full border px-[18px] py-2.5 text-[15px] font-medium transition-colors",
+                  pill.on
+                    ? "border-fg bg-fg text-background"
+                    : "border-line text-fg/65 hover:border-fg hover:text-fg",
                 )}
               >
-                {space.title}
+                {pill.label}
+                <span className="ml-1.5 text-[13px] opacity-55">{pill.count}</span>
               </Link>
             ))}
           </nav>
+        ) : null}
 
-          {items.length > 0 ? (
-            <>
-              {/* Nolte-style visual browsing: each space's cover carries the
-                  caption; its gallery angles flow beneath it at varied crops.
-                  Masonry via CSS columns; tiles are purely visual (no detail
-                  pages). */}
-              <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
-                {items.map((inspiration) => (
-                  <div key={inspiration.id} className="mb-10 break-inside-avoid">
-                    <VisualCard
-                      image={inspiration.primaryImage}
-                      eyebrow={inspiration.space?.title}
-                      title={inspiration.title}
-                      description={inspiration.shortDescription}
-                    />
-                    {(inspiration.galleryImages ?? []).slice(1).map((image, i) => (
-                      <div
-                        key={i}
-                        className={cn(
-                          "group relative mt-6 overflow-hidden bg-sand",
-                          i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3]",
-                        )}
-                      >
-                        <Image
-                          src={resolveImage(image, {
-                            width: 1200,
-                            height: i % 2 === 0 ? 1500 : 900,
-                            enhance: "render",
-                          })}
-                          alt={`${inspiration.title} — view ${i + 2}`}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-              {pagination.totalPages > 1 ? (
-                <div className="mt-12 flex items-center justify-center gap-3">
-                  {pagination.page > 1 ? (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      href={`/inspiration?${new URLSearchParams({
-                        ...(params.space ? { space: params.space } : {}),
-                        ...(params.collection ? { collection: params.collection } : {}),
-                        page: String(pagination.page - 1),
-                      })}`}
-                    >
-                      Previous
-                    </Button>
-                  ) : null}
-                  <span className="text-sm text-ink-soft">
-                    Page {pagination.page} of {pagination.totalPages}
-                  </span>
-                  {pagination.page < pagination.totalPages ? (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      href={`/inspiration?${new URLSearchParams({
-                        ...(params.space ? { space: params.space } : {}),
-                        ...(params.collection ? { collection: params.collection } : {}),
-                        page: String(pagination.page + 1),
-                      })}`}
-                    >
-                      Next
-                    </Button>
-                  ) : null}
-                </div>
-              ) : null}
-            </>
-          ) : (
-            <div className="mt-10">
-              <EmptyState
-                title="No inspirations here yet"
-                description="We're curating this collection. In the meantime, explore other spaces or visit the showroom to see ideas in person."
-                action={{ label: "Browse All Inspirations", href: "/inspiration" }}
-              />
-            </div>
-          )}
-        </Container>
-      </Section>
-
-      {/* Collections */}
-      {!params.collection && collections.length > 0 ? (
-        <Section tone="clay">
-          <Container size="wide">
-            <Heading
-              eyebrow="Curated Collections"
-              title="Browse by collection"
-              description="Groupings our designers return to again and again."
-            />
-            <Stagger className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {collections.map((collection) => (
-                <VisualCard
-                  key={collection.id}
-                  href={`/collections/${collection.slug}`}
-                  image={collection.coverImage}
-                  eyebrow={collection.space?.title}
-                  title={collection.title}
-                  description={collection.shortDescription}
-                  ratio="landscape"
-                />
-              ))}
-            </Stagger>
-          </Container>
-        </Section>
-      ) : null}
-    </>
+        {sets.length > 0 ? (
+          <InspirationWall sets={sets} />
+        ) : (
+          <p className="text-[17px] text-fg/60">
+            New spaces are on the way.{" "}
+            <Link href="/inspiration" className="underline underline-offset-4">
+              See all inspiration
+            </Link>
+          </p>
+        )}
+      </section>
+    </div>
   );
 }
