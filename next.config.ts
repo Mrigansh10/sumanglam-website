@@ -55,6 +55,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Cloudinary resizes; Vercel's optimizer quota is not used (see lib/cloudinary-loader.ts).
+    loader: "custom",
+    loaderFile: "./lib/cloudinary-loader.ts",
     remotePatterns: [
       {
         protocol: "https",
