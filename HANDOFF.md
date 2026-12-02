@@ -1,6 +1,6 @@
 # HANDOFF — Sumanglam Digital Showroom
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 **Repo:** https://github.com/Mrigansh10/sumanglam-website
 **Dev server:** `npm run dev` → http://localhost:3000
 
@@ -999,6 +999,18 @@ Mrida, Brands → About, Architects, products.
 - The user approved the copy as shown ("good enough"). It was never answered whether Pooja units belong in the interiors list or whether the two classic kitchens should stay.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
+
+### Session 29 — 2026-12-02 (Live images fixed; About page built, NOT shipped)
+- **Outage, fixed:** Vercel's image-optimization quota ran out and every image `/_next/image` hadn't cached returned **402**. Many images were missing on the live site, worst on Appliances and Hardware. **Fix (shipped):** `next/image` now uses a custom loader, `lib/cloudinary-loader.ts` (`images.loader: "custom"` in `next.config.ts`), so images load straight from Cloudinary.
+  - Widths snap to 480, 960, 1600 and 2400, capped at the width `resolveImage` asked for.
+  - Render URLs (`e_gen_restore`) are returned unchanged, so no new generative derivations are created.
+  - Logos with `f_png` and no `f_auto` are left alone.
+  - Verified: 0 `/_next/image` URLs on the live site, and about 1,460 Cloudinary URLs across 42 pages all return 200.
+  - **Watch Cloudinary credits:** Free plan, 8.7/25 used on 2026-12-01. Check with `c.api.usage()`.
+- **About page:** the user chose **A, "Story first"**, from three prototypes. It is built in `app/(site)/about/page.tsx`: the giant "Sumanglam" word plus a wide `showroom-k4-island`, then story, "Under one roof." (4 cards), a dark "How we work." band, the brand logo wall (from the DB), and "Come and see it." with `showroom-front` and the address, hours and phones.
+  - **The story is the user's to write.** The `story` constant is empty. The section is hidden in production and shows as a dashed gap only in dev.
+  - **Uncommitted** until the user's story draft arrives. Then fill `story`, preview, and ship on their go.
+- **Still to ask:** is `1000267393.png` (the blue island kitchen) a real client project?
 
 ### Session 28b — 2026-12-01 (Wardrobes page V2 LIVE, `36da462`)
 - **Chose option B, "Inside out", with Ending 1** from three coded prototypes (Sections, Inside out, Pick your doors). The page, top to bottom:
