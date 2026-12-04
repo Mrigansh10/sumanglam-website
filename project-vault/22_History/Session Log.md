@@ -168,3 +168,7 @@ is built. Next step is the user's first real batch of screenshots, then "ingest"
   [[Decision - Native Scroll Over Lenis]].
 * **Low FPS on the user's laptop looks like the machine, not the site.** A scripted scroll held
   about 60fps with and without Lenis, on a 60Hz, 8GB M1 Air that was nearly out of memory.
+
+## Session 29 — 2026-12-02 → 12-04
+- Live images were missing because Vercel's image-optimization quota ran out (402s). Fixed with `lib/cloudinary-loader.ts` (custom next/image loader; Cloudinary resizes, widths snap to 480/960/1600/2400, render URLs untouched).
+- About page V2 live (`7e2bb3d`): Story first, "Since 2004 … built on one thing: trust." Mrida renders lead; no Nolte kitchen as the face. Header to be swapped for the new Indian kitchen display (~Jan 2027).

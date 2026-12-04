@@ -1,6 +1,6 @@
 # HANDOFF — Sumanglam Digital Showroom
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-04
 **Repo:** https://github.com/Mrigansh10/sumanglam-website
 **Dev server:** `npm run dev` → http://localhost:3000
 
@@ -1000,16 +1000,19 @@ Mrida, Brands → About, Architects, products.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
 
-### Session 29 — 2026-12-02 (Live images fixed; About page built, NOT shipped)
+### Session 29 — 2026-12-02 → 12-04 (Live images fixed; About page V2 LIVE)
 - **Outage, fixed:** Vercel's image-optimization quota ran out and every image `/_next/image` hadn't cached returned **402**. Many images were missing on the live site, worst on Appliances and Hardware. **Fix (shipped):** `next/image` now uses a custom loader, `lib/cloudinary-loader.ts` (`images.loader: "custom"` in `next.config.ts`), so images load straight from Cloudinary.
   - Widths snap to 480, 960, 1600 and 2400, capped at the width `resolveImage` asked for.
   - Render URLs (`e_gen_restore`) are returned unchanged, so no new generative derivations are created.
   - Logos with `f_png` and no `f_auto` are left alone.
   - Verified: 0 `/_next/image` URLs on the live site, and about 1,460 Cloudinary URLs across 42 pages all return 200.
   - **Watch Cloudinary credits:** Free plan, 8.7/25 used on 2026-12-01. Check with `c.api.usage()`.
-- **About page:** the user chose **A, "Story first"**, from three prototypes. It is built in `app/(site)/about/page.tsx`: the giant "Sumanglam" word plus a wide `showroom-k4-island`, then story, "Under one roof." (4 cards), a dark "How we work." band, the brand logo wall (from the DB), and "Come and see it." with `showroom-front` and the address, hours and phones.
-  - **The story is the user's to write.** The `story` constant is empty. The section is hidden in production and shows as a dashed gap only in dev.
-  - **Uncommitted** until the user's story draft arrives. Then fill `story`, preview, and ship on their go.
+- **About page LIVE 2026-12-04 (`7e2bb3d`):** option A, "Story first", with `app/(site)/about/page.tsx` in this order:
+  - The giant "Sumanglam" word and a wide **Mrida render** (`taupe-charcoal-evening-kitchen-1`).
+  - **The story (user-approved):** "Since 2004, Sumanglam has been making homes in Jaipur, built on one thing: trust." plus the word-of-mouth / quality / luxury / every-rupee paragraph.
+  - "Under one roof." (4 cards; the Kitchens card is the Mrida `sage-green-classic-kitchen-1`), the dark "How we work." band, the brand logo wall (from the DB), and "Come and see it." with `showroom-front`.
+  - **User rule:** no Nolte kitchen as the face of Sumanglam. The header render is to be swapped for a photo of the **new Indian kitchen display, being rebuilt around Jan 2027** (`HEADER_IMAGE` constant).
+  - **Facts:** founded **2004** (say "Since 2004"). Also sells a small range of loose furniture (beds, study tables), which is not on the site yet.
 - **Still to ask:** is `1000267393.png` (the blue island kitchen) a real client project?
 
 ### Session 28b — 2026-12-01 (Wardrobes page V2 LIVE, `36da462`)
