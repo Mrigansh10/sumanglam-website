@@ -1,6 +1,6 @@
 # HANDOFF — Sumanglam Digital Showroom
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-26
 **Repo:** https://github.com/Mrigansh10/sumanglam-website
 **Dev server:** `npm run dev` → http://localhost:3000
 
@@ -257,6 +257,10 @@ CLOUDINARY_CLOUD_NAME=de9turgsy
 CLOUDINARY_API_KEY=...
 CLOUDINARY_API_SECRET=...
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-...   # NOT SET YET: no analytics until it is
+RESEND_API_KEY=...              # NOT SET YET: no new-enquiry emails until it is
+LEAD_ALERT_TO=...               # optional, defaults to the site contact email
+LEAD_ALERT_FROM=...             # optional, defaults to website@sumanglam.co (domain must be verified in Resend)
 ```
 
 ---
@@ -999,6 +1003,17 @@ Mrida, Brands → About, Architects, products.
 - The user approved the copy as shown ("good enough"). It was never answered whether Pooja units belong in the interiors list or whether the two classic kitchens should stay.
 - A `next build` once failed inside `next/font` while fetching Google Fonts. It was a network hiccup and passed on retry.
 - **Next:** the Appliances page. Its plan is in the `phase2-brand-pages-in-progress` memory and is still unapproved, so prototype it first.
+
+### Session 30 — 2026-12-26 (Health check, security update, page caching, enquiry alerts: all LIVE)
+- **Health check:** site, database, domain (paid to 2030-05) and SSL healthy. Cloudinary 12.63/25 credits. Supabase 13 MB.
+- **Security (`dae67a0`):** Next.js 15.5.31 and next-auth beta.32; all 3 critical advisories cleared. Seven remain, in build tooling plus `zod` 3 (needs a major upgrade). After `npm audit fix --omit=dev`, run `npm install --include=dev`, because it removes the dev tools.
+- **Speed (`5b5147c`):** public pages are cached for an hour, admin edits refresh them at once, and functions run in Sydney next to the database (`vercel.json`). Rules in the vault: `Trap - Cached Pages And Swallowed Errors`. **Import scripts and SQL edits can take up to an hour to show.** Each deploy empties the cache, so first visits to product pages are slower afterwards.
+- **Enquiry emails (`3a3af12`):** `server/lead-alert.ts` emails each consultation through Resend. **Off until `RESEND_API_KEY` is set in Vercel** and sumanglam.co is verified in Resend. The form was tested live; test entries deleted.
+- **1,000-row cap:** growing lists use `allRows` (`lib/public-db.ts`).
+- **Follow-ups closed:** the homepage wardrobe section uses `ivory-jali-walk-in-1`, `bronze-glass-walk-in-3` is out of its gallery, and lint is at 0 warnings.
+- **Waiting on the user:** GA4 ID, Resend key, which Vercel plan the project is on (Hobby is non-commercial), Tally export, a real wardrobe photo, missing Hettich photos.
+- **Next:** Contact, Book and the Brands index, prototyped first.
+- **Still uncommitted, on purpose:** `AGENTS.md` and `scripts/security/rls-lockdown.sql`.
 
 ### Session 29 — 2026-12-02 → 12-04 (Live images fixed; About page V2 LIVE)
 - **Outage, fixed:** Vercel's image-optimization quota ran out and every image `/_next/image` hadn't cached returned **402**. Many images were missing on the live site, worst on Appliances and Hardware. **Fix (shipped):** `next/image` now uses a custom loader, `lib/cloudinary-loader.ts` (`images.loader: "custom"` in `next.config.ts`), so images load straight from Cloudinary.

@@ -155,6 +155,12 @@ is built. Next step is the user's first real batch of screenshots, then "ingest"
 * Images are official Yale photos turned into baked cut-outs; the 18 placeholder products were archived.
 * **Next:** the other 20 Yale categories from the price list PDF.
 
+## Session 30 — 2026-12-26
+
+* Security update, hourly page caching with instant admin refresh, functions in Sydney, enquiry
+  emails (off until the Resend key is set), and the homepage wardrobe image. See
+  [[Trap - Cached Pages And Swallowed Errors]].
+
 ## Session 26 — 2026-11-18
 
 * **The Appliances page went live** at `/appliances`, shipped as is from the prototype. Own showroom

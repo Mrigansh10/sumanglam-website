@@ -16,6 +16,7 @@ updated: 2026-09-04
 | [[Trap - No DB Defaults On Insert]] | Inserts fail; forms say "something went wrong" or fail silently |
 | [[Trap - REST Shape Dates And Enums]] | `Invalid time value`; enum badges never match; fields read `undefined` |
 | [[Trap - Joined Selects Must Fetch Rendered Fields]] | 500 the moment the first row exists |
+| [[Trap - Cached Pages And Swallowed Errors]] | Empty page or 404 stuck for an hour; a script's changes don't show; page slow again |
 
 ## Images
 
