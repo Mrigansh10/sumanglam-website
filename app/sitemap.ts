@@ -1,16 +1,20 @@
 import type { MetadataRoute } from "next";
-import { publicDb } from "@/lib/public-db";
+import { allRows, publicDb } from "@/lib/public-db";
 import { siteConfig } from "@/lib/site";
 import { getHardwareCategories } from "@/server/hardware";
 
 export const revalidate = 3600;
 
 async function fetchSlugs(table: string) {
-  const { data } = await publicDb
-    .from(table)
-    .select("slug, updated_at")
-    .eq("status", "published");
-  return (data ?? []).map((r) => ({ slug: r.slug as string, updatedAt: new Date(r.updated_at as string) }));
+  const data = await allRows<{ slug: string; updated_at: string }>((from, to) =>
+    publicDb
+      .from(table)
+      .select("slug, updated_at")
+      .eq("status", "published")
+      .order("slug")
+      .range(from, to),
+  );
+  return data.map((r) => ({ slug: r.slug, updatedAt: new Date(r.updated_at) }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

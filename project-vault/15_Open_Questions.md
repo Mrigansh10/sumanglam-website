@@ -99,6 +99,7 @@
   Why it matters: The flow requires notification but does not specify email, WhatsApp, dashboard alert, or another service.
   Source: `07-screen-event-flows.md`, `09-api-specification.md`.
   Blocks implementation: Yes for notification feature, no for lead creation.
+  Resolved 2026-12-26: email through Resend (`server/lead-alert.ts`), sent to the site contact email. Off until `RESEND_API_KEY` is set in Vercel.
 
 ## Auth/permissions
 

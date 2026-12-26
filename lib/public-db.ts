@@ -22,3 +22,22 @@ export const publicDb = {
     return { select: select as ReturnType<typeof supabase.from>["select"] };
   },
 };
+
+const PAGE_SIZE = 1000;
+
+/**
+ * Reads every row of a query. Supabase returns at most 1,000 rows per request
+ * and drops the rest silently, so any list that grows with the catalogue goes
+ * through here. The query needs a stable order.
+ */
+export async function allRows<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: unknown }>,
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data } = await page(from, from + PAGE_SIZE - 1);
+    const batch = (data ?? []) as T[];
+    all.push(...batch);
+    if (batch.length < PAGE_SIZE) return all;
+  }
+}

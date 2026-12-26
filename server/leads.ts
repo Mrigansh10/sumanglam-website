@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { supabase, camelizeRecord } from "@/lib/supabase";
 import { newId, nowIso } from "@/lib/ids";
+import { sendLeadAlert } from "@/server/lead-alert";
 
 // String union types matching DB enum values (lowercase)
 export type ProjectType =
@@ -100,19 +102,8 @@ export async function createConsultation(input: ConsultationInput) {
     throw new Error(`Failed to create consultation: ${consultError?.message ?? "no row returned"}`);
   const consultation = camelizeRecord<Record<string, unknown>>(consultData);
 
-  notifyAdmin(lead.name as string, consultation.id as string);
+  // Runs after the response, so the visitor never waits on the email.
+  after(() => sendLeadAlert(input));
 
   return { lead, consultation };
-}
-
-/**
- * Admin notification placeholder. The notification channel (email/WhatsApp/
- * dashboard) is an unresolved open question — see
- * project-vault/15_Open_Questions.md. Logged for now; leads remain visible
- * in the admin dashboard regardless.
- */
-function notifyAdmin(leadName: string, consultationId: string) {
-  console.info(
-    `[notification] New consultation ${consultationId} from ${leadName}. Configure a real channel before launch.`,
-  );
 }

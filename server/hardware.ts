@@ -1,4 +1,4 @@
-import { publicDb } from "@/lib/public-db";
+import { allRows, publicDb } from "@/lib/public-db";
 import { rows } from "@/lib/supabase";
 import type { Product } from "@/lib/db-types";
 
@@ -36,20 +36,25 @@ export async function getHardwareCategories(): Promise<HardwareCategory[]> {
   const typeId = await hardwareTypeId();
   if (!typeId) return [];
 
-  const { data } = await publicDb
-    .from("product_category_mappings")
-    .select(
-      "category:product_categories!inner(id, name, slug, product_type_id), product:products!inner(primary_image, status, is_featured, created_at)",
-    )
-    .eq("category.product_type_id", typeId)
-    .in("product.status", VISIBLE_STATUSES);
-
   type Row = {
     category: { id: string; name: string; slug: string };
     product: { primary_image: string | null; is_featured: boolean; created_at: string };
   };
+  const mappings = await allRows<Row>((from, to) =>
+    publicDb
+      .from("product_category_mappings")
+      .select(
+        "category:product_categories!inner(id, name, slug, product_type_id), product:products!inner(primary_image, status, is_featured, created_at)",
+      )
+      .eq("category.product_type_id", typeId)
+      .in("product.status", VISIBLE_STATUSES)
+      .order("product_id")
+      .order("category_id")
+      .range(from, to),
+  );
+
   const byCategory = new Map<string, { category: Row["category"]; products: Row["product"][] }>();
-  for (const row of (data ?? []) as unknown as Row[]) {
+  for (const row of mappings) {
     const entry = byCategory.get(row.category.id) ?? { category: row.category, products: [] };
     entry.products.push(row.product);
     byCategory.set(row.category.id, entry);
@@ -85,20 +90,17 @@ export async function getHardwareCategory(slug: string) {
   const category = categoryData?.[0] as { id: string; name: string; slug: string } | undefined;
   if (!category) return null;
 
-  const { data: mappings } = await publicDb
-    .from("product_category_mappings")
-    .select("product_id")
-    .eq("category_id", category.id);
-  const ids = (mappings ?? []).map((m) => m.product_id as string);
-  if (ids.length === 0) return { category, products: [] as HardwareProduct[] };
-
-  const { data } = await publicDb
-    .from("products")
-    .select(PRODUCT_SELECT)
-    .in("id", ids)
-    .in("status", VISIBLE_STATUSES)
-    .order("is_featured", { ascending: false })
-    .order("created_at", { ascending: true });
+  const data = await allRows((from, to) =>
+    publicDb
+      .from("products")
+      .select(`${PRODUCT_SELECT}, product_category_mappings!inner(category_id)`)
+      .eq("product_category_mappings.category_id", category.id)
+      .in("status", VISIBLE_STATUSES)
+      .order("is_featured", { ascending: false })
+      .order("created_at", { ascending: true })
+      .order("id")
+      .range(from, to),
+  );
 
   return { category, products: rows<HardwareProduct>(data) };
 }
