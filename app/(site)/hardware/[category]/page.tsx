@@ -9,7 +9,10 @@ import { resolveImage } from "@/lib/images";
 import { CATEGORY_FACETS, facetValues, productFacts } from "@/lib/product-specs";
 import { CATEGORY_COPY, displayName, sentenceCase } from "@/lib/hardware";
 
-export const dynamic = "force-dynamic";
+// Built on first visit, then cached.
+export function generateStaticParams() {
+  return [];
+}
 
 type Params = Promise<{ category: string }>;
 

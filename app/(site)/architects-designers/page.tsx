@@ -12,8 +12,6 @@ import { WhatsAppButton } from "@/features/whatsapp/whatsapp-button";
 import { getBrands } from "@/server/brands";
 import { safeQuery } from "@/server/safe";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Architects & Designers",
   description:

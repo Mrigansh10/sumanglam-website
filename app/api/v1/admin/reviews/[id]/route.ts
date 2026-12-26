@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
-import { errors, handleRoute, ok } from "@/lib/api/response";
+import { errors, ok } from "@/lib/api/response";
+import { handleContentWrite } from "@/lib/public-cache";
 import { deleteReview, setReviewApproval } from "@/server/reviews";
 import { z } from "zod";
 
@@ -13,7 +14,7 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 
@@ -31,7 +32,7 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
+import { refreshPublicSite } from "@/lib/public-cache";
 import {
   contentStatusOptions,
   deleteConsultation,
@@ -84,6 +85,7 @@ export async function setContentStatusAction(formData: FormData) {
   await setContentStatus(type, id, status as import("@/server/admin").ContentStatus);
   revalidatePath("/admin");
   revalidatePath("/admin/content");
+  refreshPublicSite();
 }
 
 export async function approveReviewAction(formData: FormData) {
@@ -93,7 +95,7 @@ export async function approveReviewAction(formData: FormData) {
   if (!id) throw new Error("Missing review id.");
   await setReviewApproval(id, isApproved);
   revalidatePath("/admin/reviews");
-  revalidatePath("/");
+  refreshPublicSite();
 }
 
 export async function deleteReviewAction(formData: FormData) {
@@ -102,7 +104,7 @@ export async function deleteReviewAction(formData: FormData) {
   if (!id) throw new Error("Missing review id.");
   await deleteReview(id);
   revalidatePath("/admin/reviews");
-  revalidatePath("/");
+  refreshPublicSite();
 }
 
 export async function setContentFeaturedAction(formData: FormData) {
@@ -119,4 +121,5 @@ export async function setContentFeaturedAction(formData: FormData) {
   await setContentFeatured(type, id, featured === "true");
   revalidatePath("/admin");
   revalidatePath("/admin/content");
+  refreshPublicSite();
 }

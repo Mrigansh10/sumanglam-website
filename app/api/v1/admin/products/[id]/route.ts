@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
-import { errors, fail, handleRoute, ok } from "@/lib/api/response";
+import { errors, fail, ok } from "@/lib/api/response";
+import { handleContentWrite } from "@/lib/public-cache";
 import { nowIso } from "@/lib/ids";
 import { supabase, camelizeRecord } from "@/lib/supabase";
 import { updateProductSchema } from "@/lib/validation/admin-content";
@@ -10,7 +11,7 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 
@@ -69,7 +70,7 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 

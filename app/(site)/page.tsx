@@ -9,8 +9,6 @@ import { getHomepageShowcase } from "@/server/homepage";
 import { getHomepageImages } from "@/server/site-settings";
 import { safeQuery } from "@/server/safe";
 
-export const dynamic = "force-dynamic";
-
 // Brand-first tab title (user preference: "Sumanglam" must be visible even on
 // a narrow tab); local search intent carried by the rest of the title + description.
 export const metadata: Metadata = {

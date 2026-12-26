@@ -12,8 +12,6 @@ import { safeQuery } from "@/server/safe";
 import { displayName } from "@/lib/hardware";
 import { resolveImage } from "@/lib/images";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Wardrobes & Walk-in Closets in Jaipur",
   description:

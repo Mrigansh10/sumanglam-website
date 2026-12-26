@@ -12,8 +12,6 @@ import { resolveImage } from "@/lib/images";
 import { facetValues, productFacts } from "@/lib/product-specs";
 import { CATEGORY_COPY, displayName, isInstalledPhoto, sentenceCase } from "@/lib/hardware";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Hardware in Jaipur — Locks, Hinges, Handles & Fittings",
   description:

@@ -8,8 +8,6 @@ import { safeQuery } from "@/server/safe";
 import { resolveImage } from "@/lib/images";
 import { siteConfig } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "About",
   description:

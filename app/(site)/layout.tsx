@@ -2,7 +2,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ClosingSection } from "@/components/home/closing-section";
 import { FloatingWhatsApp } from "@/features/whatsapp/floating-whatsapp";
 import { siteConfig } from "@/lib/site";
-import { supabase, rows } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { cachePublic } from "@/lib/public-cache";
+import { rows } from "@/lib/supabase";
 import type { HeaderBrand } from "@/components/layout/site-header";
 
 // LocalBusiness structured data — drives the "near me" / local-pack surface.
@@ -64,14 +66,22 @@ const structuredData = {
   ],
 };
 
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { data: rawBrands } = await supabase
+// Every public page is cached for an hour. Admin edits refresh the site at once
+// (lib/public-cache.ts); changes made straight in the database can take an hour.
+export const revalidate = 3600;
+
+const getHeaderBrands = cachePublic("header-brands", async () => {
+  const { data } = await publicDb
     .from("brands")
     .select("name, slug, logo, hero_image")
     .eq("status", "published")
     .order("brand_type", { ascending: true })
     .order("name", { ascending: true });
-  const brands = rows<HeaderBrand>(rawBrands);
+  return rows<HeaderBrand>(data);
+});
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const brands = await getHeaderBrands();
 
   return (
     <>

@@ -1,4 +1,5 @@
-import { supabase, rows } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows } from "@/lib/supabase";
 import type { Product } from "@/lib/db-types";
 
 export type HardwareProduct = Product & {
@@ -22,7 +23,7 @@ export const VISIBLE_STATUSES =
   process.env.PREVIEW_DRAFTS === "1" ? ["published", "draft"] : ["published"];
 
 async function hardwareTypeId() {
-  const { data } = await supabase.from("product_types").select("id").eq("slug", "hardware").limit(1);
+  const { data } = await publicDb.from("product_types").select("id").eq("slug", "hardware").limit(1);
   return (data?.[0]?.id as string | undefined) ?? null;
 }
 
@@ -35,7 +36,7 @@ export async function getHardwareCategories(): Promise<HardwareCategory[]> {
   const typeId = await hardwareTypeId();
   if (!typeId) return [];
 
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("product_category_mappings")
     .select(
       "category:product_categories!inner(id, name, slug, product_type_id), product:products!inner(primary_image, status, is_featured, created_at)",
@@ -75,7 +76,7 @@ export async function getHardwareCategory(slug: string) {
   const typeId = await hardwareTypeId();
   if (!typeId) return null;
 
-  const { data: categoryData } = await supabase
+  const { data: categoryData } = await publicDb
     .from("product_categories")
     .select("id, name, slug")
     .eq("slug", slug)
@@ -84,14 +85,14 @@ export async function getHardwareCategory(slug: string) {
   const category = categoryData?.[0] as { id: string; name: string; slug: string } | undefined;
   if (!category) return null;
 
-  const { data: mappings } = await supabase
+  const { data: mappings } = await publicDb
     .from("product_category_mappings")
     .select("product_id")
     .eq("category_id", category.id);
   const ids = (mappings ?? []).map((m) => m.product_id as string);
   if (ids.length === 0) return { category, products: [] as HardwareProduct[] };
 
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("products")
     .select(PRODUCT_SELECT)
     .in("id", ids)
@@ -106,7 +107,7 @@ export async function getHardwareCategory(slug: string) {
 export async function getFeaturedHardware(limit = 4) {
   const typeId = await hardwareTypeId();
   if (!typeId) return [];
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("products")
     .select(PRODUCT_SELECT)
     .eq("product_type_id", typeId)
@@ -120,7 +121,7 @@ export async function getFeaturedHardware(limit = 4) {
 /** Visible hardware products for a hand-picked list of slugs, returned in that order. */
 export async function getHardwareBySlugs(slugs: string[]) {
   if (!slugs.length) return [];
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("products")
     .select(PRODUCT_SELECT)
     .in("slug", slugs)

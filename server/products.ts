@@ -1,4 +1,5 @@
-import { supabase, rows, camelizeRecord } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows, camelizeRecord } from "@/lib/supabase";
 import type { Inspiration, Product, ProductType, ProductSubcategory } from "@/lib/db-types";
 import { VISIBLE_STATUSES } from "@/server/hardware";
 
@@ -32,7 +33,7 @@ export async function listProducts(params: ProductListParams = {}) {
 
   let brandId: string | null = null;
   if (params.brand) {
-    const { data } = await supabase
+    const { data } = await publicDb
       .from("brands")
       .select("id")
       .eq("slug", params.brand)
@@ -42,7 +43,7 @@ export async function listProducts(params: ProductListParams = {}) {
 
   let productTypeId: string | null = null;
   if (params.type) {
-    const { data } = await supabase
+    const { data } = await publicDb
       .from("product_types")
       .select("id")
       .eq("slug", params.type)
@@ -52,14 +53,14 @@ export async function listProducts(params: ProductListParams = {}) {
 
   let productIds: string[] | null = null;
   if (params.category) {
-    const { data: catData } = await supabase
+    const { data: catData } = await publicDb
       .from("product_categories")
       .select("id")
       .eq("slug", params.category)
       .limit(1);
     const catId = catData?.[0]?.id;
     if (catId) {
-      const { data: mappings } = await supabase
+      const { data: mappings } = await publicDb
         .from("product_category_mappings")
         .select("product_id")
         .eq("category_id", catId);
@@ -67,7 +68,7 @@ export async function listProducts(params: ProductListParams = {}) {
     }
   }
 
-  let query = supabase
+  let query = publicDb
     .from("products")
     .select("*, brand:brands(id, name, slug, logo), productType:product_types(id, name, slug)", {
       count: "exact",
@@ -80,7 +81,7 @@ export async function listProducts(params: ProductListParams = {}) {
   if (brandId) query = query.eq("brand_id", brandId);
   if (productTypeId) query = query.eq("product_type_id", productTypeId);
   if (params.subcategory) {
-    const { data: subData } = await supabase
+    const { data: subData } = await publicDb
       .from("product_subcategories")
       .select("id")
       .eq("slug", params.subcategory)
@@ -102,7 +103,7 @@ export async function listProducts(params: ProductListParams = {}) {
 }
 
 export async function getProductBySlug(slug: string) {
-  const { data: raw } = await supabase
+  const { data: raw } = await publicDb
     .from("products")
     .select("*, brand:brands(*), productType:product_types(*), subcategory:product_subcategories(*)")
     .eq("slug", slug)
@@ -116,11 +117,11 @@ export async function getProductBySlug(slug: string) {
   if (product.technicalSpecs === undefined) product.technicalSpecs = product.technicalSpecsJson;
 
   const [catMappings, inspirLinks] = await Promise.all([
-    supabase
+    publicDb
       .from("product_category_mappings")
       .select("category:product_categories(id, name, slug)")
       .eq("product_id", product.id as string),
-    supabase
+    publicDb
       .from("inspiration_products")
       .select("inspiration:inspirations(*, space:spaces(id, title, slug))")
       .eq("product_id", product.id as string),
@@ -134,7 +135,7 @@ export async function getProductBySlug(slug: string) {
     .map((m) => camelizeRecord<Inspiration>(m.inspiration as unknown as Record<string, unknown>))
     .filter(Boolean);
 
-  const { data: relatedRaw } = await supabase
+  const { data: relatedRaw } = await publicDb
     .from("products")
     .select("*, brand:brands(id, name, slug, logo)")
     .eq("brand_id", product.brandId as string)
@@ -154,17 +155,17 @@ export async function getProductBySlug(slug: string) {
 }
 
 export async function getProductTaxonomy() {
-  const { data: types } = await supabase
+  const { data: types } = await publicDb
     .from("product_types")
     .select("*")
     .order("name", { ascending: true });
 
-  const { data: categories } = await supabase
+  const { data: categories } = await publicDb
     .from("product_categories")
     .select("*")
     .order("name", { ascending: true });
 
-  const { data: subcategories } = await supabase
+  const { data: subcategories } = await publicDb
     .from("product_subcategories")
     .select("*")
     .order("name", { ascending: true });

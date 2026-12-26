@@ -15,7 +15,10 @@ import { resolveImage } from "@/lib/images";
 import { displayName } from "@/lib/hardware";
 import { safeQuery } from "@/server/safe";
 
-export const dynamic = "force-dynamic";
+// Built on first visit, then cached.
+export function generateStaticParams() {
+  return [];
+}
 
 type Params = Promise<{ slug: string }>;
 

@@ -17,7 +17,10 @@ import { displayName, isInstalledPhoto, sentenceCase } from "@/lib/hardware";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+// Built on first visit, then cached: prerendering 570+ products would slow every deploy.
+export function generateStaticParams() {
+  return [];
+}
 
 type Params = Promise<{ slug: string }>;
 

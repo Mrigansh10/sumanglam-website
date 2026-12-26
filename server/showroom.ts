@@ -1,8 +1,9 @@
-import { supabase, rows, camelizeRecord } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows, camelizeRecord } from "@/lib/supabase";
 import type { ShowroomSection, Brand, Inspiration } from "@/lib/db-types";
 
 export async function getShowroomSections() {
-  const { data: sectionsRaw } = await supabase
+  const { data: sectionsRaw } = await publicDb
     .from("showroom_sections")
     .select("*")
     .order("floor_number", { ascending: true });
@@ -13,11 +14,11 @@ export async function getShowroomSections() {
   const sectionIds = sections.map((s) => s.id);
 
   const [{ data: brandMappings }, { data: inspirMappings }] = await Promise.all([
-    supabase
+    publicDb
       .from("showroom_brand_mappings")
       .select("showroom_section_id, brand:brands(*)")
       .in("showroom_section_id", sectionIds),
-    supabase
+    publicDb
       .from("showroom_inspiration_mappings")
       .select("showroom_section_id, inspiration:inspirations(*, space:spaces(id, title, slug))")
       .in("showroom_section_id", sectionIds),
@@ -45,7 +46,7 @@ export async function getShowroomSections() {
 }
 
 export async function getShowroomSectionById(id: string) {
-  const { data: raw } = await supabase
+  const { data: raw } = await publicDb
     .from("showroom_sections")
     .select("*")
     .eq("id", id)
@@ -55,11 +56,11 @@ export async function getShowroomSectionById(id: string) {
   const section = camelizeRecord<ShowroomSection>(raw[0]);
 
   const [{ data: brandMappings }, { data: inspirMappings }] = await Promise.all([
-    supabase
+    publicDb
       .from("showroom_brand_mappings")
       .select("brand:brands(*)")
       .eq("showroom_section_id", id),
-    supabase
+    publicDb
       .from("showroom_inspiration_mappings")
       .select("inspiration:inspirations(*, space:spaces(id, title, slug))")
       .eq("showroom_section_id", id),

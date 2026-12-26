@@ -11,7 +11,10 @@ import { PageViewTracker } from "@/components/shared/page-view-tracker";
 import { getCollectionBySlug } from "@/server/collections";
 import { safeQuery } from "@/server/safe";
 
-export const dynamic = "force-dynamic";
+// Built on first visit, then cached.
+export function generateStaticParams() {
+  return [];
+}
 
 type Params = Promise<{ slug: string }>;
 

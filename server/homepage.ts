@@ -1,4 +1,5 @@
-import { supabase, rows } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows } from "@/lib/supabase";
 import type { Brand, Inspiration, Product, ShowroomSection } from "@/lib/db-types";
 
 export async function getHomepageData() {
@@ -8,14 +9,14 @@ export async function getHomepageData() {
     { data: productsData },
     { data: showroomData },
   ] = await Promise.all([
-    supabase
+    publicDb
       .from("inspirations")
       .select("*, space:spaces(id, title, slug, hero_image)")
       .eq("is_featured", true)
       .eq("status", "published")
       .order("updated_at", { ascending: false })
       .limit(6),
-    supabase
+    publicDb
       .from("brands")
       .select("*")
       .eq("is_featured", true)
@@ -23,14 +24,14 @@ export async function getHomepageData() {
       .order("brand_type", { ascending: true })
       .order("name", { ascending: true })
       .limit(8),
-    supabase
+    publicDb
       .from("products")
       .select("*, brand:brands(id, name, slug, logo, hero_image)")
       .eq("is_featured", true)
       .eq("status", "published")
       .order("updated_at", { ascending: false })
       .limit(8),
-    supabase
+    publicDb
       .from("showroom_sections")
       .select("*")
       .order("floor_number", { ascending: true }),
@@ -67,8 +68,8 @@ export type HomepageBrandLogo = Pick<Brand, "name" | "slug" | "logo">;
  */
 export async function getHomepageShowcase() {
   const [{ data: kitchenSpace }, { data: logoData }] = await Promise.all([
-    supabase.from("spaces").select("id").eq("slug", "kitchen").limit(1),
-    supabase
+    publicDb.from("spaces").select("id").eq("slug", "kitchen").limit(1),
+    publicDb
       .from("brands")
       .select("name, slug, logo")
       .eq("status", "published")
@@ -77,7 +78,7 @@ export async function getHomepageShowcase() {
 
   const kitchenSpaceId = kitchenSpace?.[0]?.id as string | undefined;
   const { data: ideaData } = kitchenSpaceId
-    ? await supabase
+    ? await publicDb
         .from("inspirations")
         .select("id, title, slug, primary_image")
         .eq("status", "published")

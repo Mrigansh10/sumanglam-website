@@ -3,10 +3,12 @@ import Link from "next/link";
 import { PageViewTracker } from "@/components/shared/page-view-tracker";
 import { InspirationWall, type WallSet } from "@/components/inspiration/inspiration-wall";
 import { listInspirations } from "@/server/inspirations";
+import { cachePublic } from "@/lib/public-cache";
 import { safeQuery } from "@/server/safe";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+// The ?space= filter makes this page render per request, so its data is cached instead.
+const getWallInspirations = cachePublic("inspiration-wall", () => listInspirations({ limit: 48 }));
 
 export const metadata: Metadata = {
   title: "Kitchen & Wardrobe Design Inspiration",
@@ -36,7 +38,7 @@ type SearchParams = Promise<{ space?: string }>;
 
 export default async function InspirationPage({ searchParams }: { searchParams: SearchParams }) {
   const { space } = await searchParams;
-  const { items } = await safeQuery(() => listInspirations({ limit: 48 }), {
+  const { items } = await safeQuery(getWallInspirations, {
     items: [],
     pagination: { page: 1, limit: 48, total: 0, totalPages: 1 },
   });

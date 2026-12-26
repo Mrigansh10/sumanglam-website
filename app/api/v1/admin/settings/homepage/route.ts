@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { errors, handleRoute, ok } from "@/lib/api/response";
+import { handleContentWrite } from "@/lib/public-cache";
 import { supabase } from "@/lib/supabase";
 import { homepageSettingsSchema } from "@/lib/validation/admin-content";
 import { getHomepageImages, HOMEPAGE_SLOT_KEYS } from "@/server/site-settings";
@@ -17,7 +18,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 

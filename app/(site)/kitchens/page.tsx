@@ -12,8 +12,6 @@ import { safeQuery } from "@/server/safe";
 import { resolveImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Premium Modular Kitchens in Jaipur",
   description:

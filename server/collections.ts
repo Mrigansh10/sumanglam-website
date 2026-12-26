@@ -1,8 +1,9 @@
-import { supabase, rows, camelizeRecord } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows, camelizeRecord } from "@/lib/supabase";
 import type { Collection, Inspiration } from "@/lib/db-types";
 
 export async function getCollections() {
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("collections")
     .select("*, space:spaces(id, title, slug)")
     .eq("status", "published")
@@ -11,7 +12,7 @@ export async function getCollections() {
 }
 
 export async function getCollectionBySlug(slug: string) {
-  const { data: raw } = await supabase
+  const { data: raw } = await publicDb
     .from("collections")
     .select("*, space:spaces(id, title, slug)")
     .eq("slug", slug)
@@ -22,11 +23,11 @@ export async function getCollectionBySlug(slug: string) {
   const collection = camelizeRecord<Collection>(raw[0]);
 
   const [memberLinks, relatedRaw] = await Promise.all([
-    supabase
+    publicDb
       .from("collection_inspirations")
       .select("inspiration:inspirations(*, space:spaces(id, title, slug))")
       .eq("collection_id", collection.id),
-    supabase
+    publicDb
       .from("collections")
       .select("*")
       .eq("space_id", collection.spaceId as string)

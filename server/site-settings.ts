@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
 
 /**
  * Singleton site configuration backed by the `site_settings` key/value table
@@ -31,7 +31,7 @@ export const HOMEPAGE_SLOT_KEYS: Record<keyof HomepageImageSlots, string> = {
 };
 
 export async function getHomepageImages(): Promise<HomepageImageSlots> {
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("site_settings")
     .select("key, value")
     .in("key", Object.values(HOMEPAGE_SLOT_KEYS));

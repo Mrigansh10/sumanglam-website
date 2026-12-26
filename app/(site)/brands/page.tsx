@@ -11,8 +11,6 @@ import { Stagger } from "@/components/motion/stagger";
 import { getBrands } from "@/server/brands";
 import { safeQuery } from "@/server/safe";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Brands",
   description:

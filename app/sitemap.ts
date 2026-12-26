@@ -1,20 +1,16 @@
 import type { MetadataRoute } from "next";
-import { supabase } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
 import { siteConfig } from "@/lib/site";
 import { getHardwareCategories } from "@/server/hardware";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 async function fetchSlugs(table: string) {
-  try {
-    const { data } = await supabase
-      .from(table)
-      .select("slug, updated_at")
-      .eq("status", "published");
-    return (data ?? []).map((r) => ({ slug: r.slug as string, updatedAt: new Date(r.updated_at as string) }));
-  } catch {
-    return [];
-  }
+  const { data } = await publicDb
+    .from(table)
+    .select("slug, updated_at")
+    .eq("status", "published");
+  return (data ?? []).map((r) => ({ slug: r.slug as string, updatedAt: new Date(r.updated_at as string) }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -49,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fetchSlugs("collections"),
     fetchSlugs("brands"),
     fetchSlugs("products"),
-    getHardwareCategories().catch(() => []),
+    getHardwareCategories(),
   ]);
 
   return [

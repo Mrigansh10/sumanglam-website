@@ -1,4 +1,5 @@
-import { supabase, rows, camelizeRecord } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows, camelizeRecord } from "@/lib/supabase";
 import type { Inspiration, Collection, Product, Brand } from "@/lib/db-types";
 
 export type InspirationListParams = {
@@ -16,7 +17,7 @@ export async function listInspirations(params: InspirationListParams = {}) {
 
   let spaceId: string | null = null;
   if (params.space) {
-    const { data } = await supabase
+    const { data } = await publicDb
       .from("spaces")
       .select("id")
       .eq("slug", params.space)
@@ -26,14 +27,14 @@ export async function listInspirations(params: InspirationListParams = {}) {
 
   let inspirationIds: string[] | null = null;
   if (params.collection) {
-    const { data: collData } = await supabase
+    const { data: collData } = await publicDb
       .from("collections")
       .select("id")
       .eq("slug", params.collection)
       .limit(1);
     const collId = collData?.[0]?.id;
     if (collId) {
-      const { data: links } = await supabase
+      const { data: links } = await publicDb
         .from("collection_inspirations")
         .select("inspiration_id")
         .eq("collection_id", collId);
@@ -41,7 +42,7 @@ export async function listInspirations(params: InspirationListParams = {}) {
     }
   }
 
-  let query = supabase
+  let query = publicDb
     .from("inspirations")
     .select("*, space:spaces(id, title, slug)", { count: "exact" })
     .eq("status", "published")
@@ -67,7 +68,7 @@ export async function listInspirations(params: InspirationListParams = {}) {
 }
 
 export async function getInspirationBySlug(slug: string) {
-  const { data: raw } = await supabase
+  const { data: raw } = await publicDb
     .from("inspirations")
     .select("*, space:spaces(id, title, slug, hero_image)")
     .eq("slug", slug)
@@ -78,19 +79,19 @@ export async function getInspirationBySlug(slug: string) {
   const inspiration = camelizeRecord<Inspiration>(raw[0]);
 
   const [collLinks, productLinks, brandLinks, relatedRaw] = await Promise.all([
-    supabase
+    publicDb
       .from("collection_inspirations")
       .select("collection:collections(id, title, slug, status)")
       .eq("inspiration_id", inspiration.id),
-    supabase
+    publicDb
       .from("inspiration_products")
       .select("product:products(*, brand:brands(id, name, slug, logo))")
       .eq("inspiration_id", inspiration.id),
-    supabase
+    publicDb
       .from("inspiration_brands")
       .select("brand:brands(id, name, slug, logo, hero_image, brand_type)")
       .eq("inspiration_id", inspiration.id),
-    supabase
+    publicDb
       .from("inspirations")
       .select("*, space:spaces(id, title, slug)")
       .eq("space_id", inspiration.spaceId)

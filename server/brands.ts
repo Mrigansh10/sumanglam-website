@@ -1,9 +1,10 @@
-import { supabase, rows, camelizeRecord } from "@/lib/supabase";
+import { publicDb } from "@/lib/public-db";
+import { rows, camelizeRecord } from "@/lib/supabase";
 import type { Brand } from "@/lib/db-types";
 import { VISIBLE_STATUSES } from "@/server/hardware";
 
 export async function getBrands() {
-  const { data } = await supabase
+  const { data } = await publicDb
     .from("brands")
     .select("*")
     .eq("status", "published")
@@ -24,7 +25,7 @@ export async function getBrands() {
 }
 
 export async function getBrandBySlug(slug: string) {
-  const { data: brandRaw } = await supabase
+  const { data: brandRaw } = await publicDb
     .from("brands")
     .select("*")
     .eq("slug", slug)
@@ -37,22 +38,22 @@ export async function getBrandBySlug(slug: string) {
   const [parentBrandResult, childBrandsResult, inspirLinkResult, productsResult] =
     await Promise.all([
       brand.parentBrandId
-        ? supabase
+        ? publicDb
             .from("brands")
             .select("id, name, slug")
             .eq("id", brand.parentBrandId)
             .limit(1)
         : Promise.resolve({ data: null }),
-      supabase
+      publicDb
         .from("brands")
         .select("*")
         .eq("parent_brand_id", brand.id)
         .eq("status", "published"),
-      supabase
+      publicDb
         .from("inspiration_brands")
         .select("inspiration_id")
         .eq("brand_id", brand.id),
-      supabase
+      publicDb
         .from("products")
         .select("*, brand:brands(id, name, slug, logo)")
         .eq("brand_id", brand.id)
@@ -70,7 +71,7 @@ export async function getBrandBySlug(slug: string) {
   const inspirIds = inspirLinkResult.data?.map((l) => l.inspiration_id as string) ?? [];
   let inspirations: import("@/lib/db-types").Inspiration[] = [];
   if (inspirIds.length > 0) {
-    const { data: inspirData } = await supabase
+    const { data: inspirData } = await publicDb
       .from("inspirations")
       .select("*, space:spaces(id, title, slug)")
       .eq("status", "published")

@@ -1,13 +1,14 @@
 import { auth } from "@/auth";
-import { errors, fail, handleRoute, ok } from "@/lib/api/response";
-import { newId, nowIso } from "@/lib/ids";
+import { errors, fail, ok } from "@/lib/api/response";
+import { handleContentWrite } from "@/lib/public-cache";
+import { nowIso } from "@/lib/ids";
 import { supabase, camelizeRecord } from "@/lib/supabase";
 import { createInspirationSchema } from "@/lib/validation/admin-content";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  return handleRoute(async () => {
+  return handleContentWrite(async () => {
     const session = await auth();
     if (!session?.user) return errors.unauthorized();
 
