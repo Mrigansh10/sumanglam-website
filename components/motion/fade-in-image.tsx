@@ -13,7 +13,7 @@ type FadeInImageProps = React.ComponentProps<typeof Image>;
  * untouched. Already-cached images (img.complete at hydration) show
  * immediately — no fade replay on back/forward navigation.
  */
-export function FadeInImage(props: FadeInImageProps) {
+export function FadeInImage({ alt, ...props }: FadeInImageProps) {
   const [loaded, setLoaded] = useState(false);
 
   // onLoad misses images that finish decoding before hydration; the ref
@@ -29,7 +29,7 @@ export function FadeInImage(props: FadeInImageProps) {
         loaded ? "opacity-100" : "opacity-0",
       )}
     >
-      <Image {...props} ref={handleRef} onLoad={() => setLoaded(true)} />
+      <Image {...props} alt={alt} ref={handleRef} onLoad={() => setLoaded(true)} />
     </span>
   );
 }

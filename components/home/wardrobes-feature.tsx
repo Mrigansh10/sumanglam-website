@@ -2,8 +2,8 @@ import { FadeInImage } from "@/components/motion/fade-in-image";
 import { ArrowLink } from "@/components/home/arrow-button";
 import { resolveImage } from "@/lib/images";
 
-/** Nolte storage wall on the showroom floor (K5-2, professional shoot). */
-const WARDROBE_IMAGE = "sumanglam/home/showroom-k5-storage-wall";
+/** Mrida walk-in render. Swap for a real wardrobe photo once there is one. */
+const WARDROBE_IMAGE = "sumanglam/inspirations/ivory-jali-walk-in-1";
 
 export function WardrobesFeature() {
   return (
@@ -13,8 +13,8 @@ export function WardrobesFeature() {
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-card lg:rounded-[20px]">
         <FadeInImage
-          src={resolveImage(WARDROBE_IMAGE, { width: 1800 })}
-          alt="Storage wall with lit oak shelving between cream cabinets"
+          src={resolveImage(WARDROBE_IMAGE, { width: 1600, enhance: "render" })}
+          alt="Ivory walk-in wardrobe with patterned glass doors and a marble-topped dresser"
           fill
           sizes="(min-width: 1024px) 56vw, 100vw"
           className="object-cover"

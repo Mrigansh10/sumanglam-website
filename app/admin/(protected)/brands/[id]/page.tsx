@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ImageUpload } from "@/components/admin/image-upload";
@@ -21,7 +21,6 @@ type Brand = {
 
 export default function BrandEditPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
 
   const [brand, setBrand] = useState<Brand | null>(null);
   const [form, setForm] = useState<Partial<Brand>>({});
