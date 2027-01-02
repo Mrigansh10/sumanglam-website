@@ -158,7 +158,7 @@ anti-pattern; these slots needed first-class admin editing for the render rollou
 
 ### SEO Foundation
 
-`app/sitemap.ts` (static routes + published slugs), `app/robots.ts` (disallow `/admin`, `/api`), relative canonical (`alternates: { canonical: "./" }`) resolved per page against `metadataBase`, LocalBusiness JSON-LD in the site layout with placeholder contact details.
+`app/sitemap.ts` (static routes + published slugs), `app/robots.ts` (disallow `/admin`, `/api`), relative canonical (`alternates: { canonical: "./" }`) resolved per page against `metadataBase` (the homepage overrides it with `"/"`, see [[Trap - Relative Canonical Becomes Index On Homepage]]), LocalBusiness JSON-LD in the site layout with placeholder contact details.
 
 ### Security Hardening Pass (2026-07-05)
 

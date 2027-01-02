@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: { absolute: "Sumanglam — Premium Modular Kitchens, Jaipur" },
   description:
     "Sumanglam is Jaipur's premium showroom for modular kitchens — German kitchens by Nolte, luxury personalized kitchens by Mrida — plus wardrobes, branded hardware, and built-in appliances. Visit us at New Aatish Market.",
+  // Explicit "/" — the root layout's relative "./" resolves to /index on the
+  // homepage, which made Google treat sumanglam.co as a duplicate of /index.
+  alternates: { canonical: "/" },
 };
 
 /**
